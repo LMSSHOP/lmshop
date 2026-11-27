@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>~* L&amp;M Shop *~ :: MM2 &amp; Robux :: Portal Oficial 2006 ::</title>
+  <title>~* L&amp;M Shop *~ :: MM2 &amp; Robux :: Portal Oficial ::</title>
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,6 +31,7 @@
        ESTÉTICA 100% ANOS 2000 (ORKUT / MSN / WINAMP / WINDOWS 98 & XP)
        ========================================================================== */
     * {
+      box-sizing: border-box;
       cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'><path fill='%23ff1a8c' stroke='%23ffffff' stroke-width='1.5' d='M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z'/></svg>") 11 11, auto;
     }
 
@@ -40,8 +41,8 @@
 
     /* Scrollbar Retrô */
     ::-webkit-scrollbar {
-      width: 15px;
-      height: 15px;
+      width: 12px;
+      height: 12px;
     }
     ::-webkit-scrollbar-track {
       background: repeating-conic-gradient(#ffd6ef 0% 25%, #ffffff 0% 50%) 50% / 6px 6px;
@@ -202,14 +203,14 @@
     /* Tremor "Chamar Atenção" do MSN */
     @keyframes msnNudgeShake {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      10% { transform: translate(-11px, -7px) rotate(-1deg); }
-      20% { transform: translate(11px, 6px) rotate(1deg); }
-      30% { transform: translate(-9px, 7px) rotate(-1deg); }
-      40% { transform: translate(9px, -6px) rotate(1deg); }
-      50% { transform: translate(-7px, -4px) rotate(0deg); }
-      60% { transform: translate(7px, 4px) rotate(1deg); }
-      70% { transform: translate(-5px, 5px) rotate(-1deg); }
-      80% { transform: translate(5px, -4px) rotate(0deg); }
+      10% { transform: translate(-8px, -5px) rotate(-1deg); }
+      20% { transform: translate(8px, 4px) rotate(1deg); }
+      30% { transform: translate(-7px, 5px) rotate(-1deg); }
+      40% { transform: translate(7px, -4px) rotate(1deg); }
+      50% { transform: translate(-5px, -3px) rotate(0deg); }
+      60% { transform: translate(5px, 3px) rotate(1deg); }
+      70% { transform: translate(-4px, 4px) rotate(-1deg); }
+      80% { transform: translate(4px, -3px) rotate(0deg); }
     }
     .nudge-running {
       animation: msnNudgeShake 0.55s ease-in-out 2;
@@ -295,7 +296,7 @@
   </style>
 </head>
 
-<body id="mainBody" class="y2k-pattern-bg min-h-screen font-retro text-rose-950 dark:text-pink-100 py-3 px-2 sm:px-4 overflow-x-hidden transition-colors duration-200">
+<body id="mainBody" class="y2k-pattern-bg min-h-screen font-retro text-rose-950 dark:text-pink-100 py-2.5 sm:py-3 px-2.5 sm:px-4 overflow-x-hidden transition-colors duration-200">
 
   <!-- Véu sutil quando o wallpaper L&M.jpg estiver ativo -->
   <div id="wallpaperOverlay" class="hidden fixed inset-0 bg-pink-100/55 dark:bg-[#120418]/75 pointer-events-none z-0"></div>
@@ -306,7 +307,7 @@
   </audio>
 
   <!-- Balão de Notificação estilo MSN Messenger -->
-  <div id="msnPopup" class="fixed bottom-4 right-4 z-50 hidden max-w-xs win98-box overflow-hidden">
+  <div id="msnPopup" class="fixed bottom-3 right-3 left-3 sm:left-auto z-50 hidden sm:max-w-xs win98-box overflow-hidden">
     <div class="win-title-blue px-2.5 py-1 flex items-center justify-between text-xs">
       <span class="flex items-center gap-1.5">🦋 MSN Messenger</span>
       <button onclick="closeMsnPopup()" class="retro-btn px-1.5 text-[10px] leading-none">X</button>
@@ -314,92 +315,83 @@
     <div class="p-3 bg-gradient-to-b from-[#e6f3ff] to-[#ffffff] dark:from-[#1b2838] dark:to-[#121a24] flex items-start gap-2.5">
       <span class="text-2xl animate-bounce">💬</span>
       <div>
-        <p class="text-[11px] font-bold text-blue-800 dark:text-cyan-300">lmshop2006@hotmail.com diz:</p>
+        <p class="text-[11px] font-bold text-blue-800 dark:text-cyan-300">lmshop2026@hotmail.com diz:</p>
         <p id="msnPopupText" class="text-xs text-gray-900 dark:text-gray-100 mt-0.5">Pronto!</p>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       PORTAL PRINCIPAL EM 2 COLUNAS CLÁSSICAS (ANOS 2000)
+       PORTAL PRINCIPAL RESPONSIVO (CELULAR E COMPUTADOR)
        ======================================================================== -->
-  <div id="portalWrapper" class="max-w-5xl mx-auto relative z-10 space-y-4">
+  <div id="portalWrapper" class="w-full max-w-5xl mx-auto relative z-10 space-y-3.5 sm:space-y-4">
 
-    <!-- 1. BANNER TOPO ESTILO INTERNET EXPLORER 6 + LETREIRO MARQUEE -->
+    <!-- 1. BANNER TOPO + LETREIRO MARQUEE -->
     <header class="win98-box overflow-hidden">
-      <!-- Barra de Título IE 6.0 -->
-      <div class="win-title-pink px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="bg-white text-pink-700 font-pixel text-[8px] px-1.5 py-0.5 rounded-sm shrink-0">IE 6.0</span>
-          <span class="truncate font-mono text-[11px]">http://www.hpg.ig.com.br/games/lm_shop_2006/index.html</span>
-        </div>
-
-        <!-- Botões de Controle Rápido Y2K -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="toggleWallpaper()" id="wallpaperBtn" class="retro-btn px-2 py-0.5 text-[11px]" title="Alternar entre Fundo Xadrez Y2K e Wallpaper L&M.jpg">
-            🖼️ Fundo: Xadrez Y2K
-          </button>
-          <button onclick="toggleSparkles()" id="sparkleBtn" class="retro-btn px-2 py-0.5 text-[11px]" title="Ligar/Desligar estrelinhas no mouse">
-            ✨ Estrelas: ON
-          </button>
-          <button onclick="toggleTheme()" id="themeBtn" class="retro-btn px-2 py-0.5 text-[11px]" title="Modo Dia / Noite Y2K">
-            🌙 Noite Y2K
-          </button>
-          <button onclick="triggerNudge()" class="retro-btn px-2 py-0.5 text-[11px] !bg-yellow-200 !text-red-700" title="Chamar atenção estilo MSN!">
-            🫨 Chamar Atenção!
-          </button>
-        </div>
+      <!-- Barra de Controles Rápidos Responsiva -->
+      <div class="win-title-pink px-2 sm:px-3 py-1.5 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-end gap-1.5 text-xs">
+        <button onclick="toggleWallpaper()" id="wallpaperBtn" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] truncate" title="Alternar entre Fundo Xadrez Y2K e Wallpaper L&M.jpg">
+          🖼️ Fundo: Xadrez Y2K
+        </button>
+        <button onclick="toggleSparkles()" id="sparkleBtn" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] truncate" title="Ligar/Desligar estrelinhas no mouse">
+          ✨ Estrelas: ON
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] truncate" title="Modo Dia / Noite Y2K">
+          🌙 Noite Y2K
+        </button>
+        <button onclick="triggerNudge()" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] !bg-yellow-200 !text-red-700 truncate" title="Chamar atenção estilo MSN!">
+          🫨 Chamar Atenção!
+        </button>
       </div>
 
       <!-- Conteúdo do Banner Principal -->
-      <div class="p-4 sm:p-5 bg-gradient-to-r from-[#ffd6f0] via-[#e6f9ff] to-[#f0d6ff] dark:from-[#2b0d36] dark:via-[#181c38] dark:to-[#330d2b] text-center relative">
-        <div class="inline-block bg-white/90 dark:bg-black/50 border-2 border-dotted border-pink-500 px-3 py-0.5 rounded-full text-[11px] font-bold text-purple-900 dark:text-pink-200 mb-1.5">
+      <div class="p-3.5 sm:p-5 bg-gradient-to-r from-[#ffd6f0] via-[#e6f9ff] to-[#f0d6ff] dark:from-[#2b0d36] dark:via-[#181c38] dark:to-[#330d2b] text-center relative">
+        <div class="inline-block bg-white/90 dark:bg-black/50 border-2 border-dotted border-pink-500 px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-purple-900 dark:text-pink-200 mb-1.5">
           ~* Bem-vindo(a) ao Portal Oficial de Robux &amp; Murder Mystery 2 *~
         </div>
 
-        <!-- Título sem o "2000s" -->
-        <h1 class="font-pixel text-xl sm:text-3xl leading-relaxed tracking-wide">
+        <h1 class="font-pixel text-lg sm:text-3xl leading-relaxed tracking-wide">
           <span class="text-pink-500">★</span>
           <span class="glitter-title">L&amp;M Shop</span>
           <span class="text-cyan-400">★</span>
         </h1>
 
-        <p class="text-xs sm:text-sm font-bold text-rose-900 dark:text-pink-200 mt-1">
+        <p class="text-xs sm:text-sm font-bold text-rose-900 dark:text-pink-200 mt-1 px-1">
           .:*~*:._ Robux com entrega ágil &amp; Godlys, Sets e Armas no MM2 para o seu inventário brilhar! _.:*~*:.
         </p>
 
         <!-- Letreiro Marquee Clássico -->
-        <div class="mt-3 bg-[#140024] border-2 border-[#00e5ff] rounded px-2 py-1 shadow-inner">
-          <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();" class="font-vt text-lg sm:text-xl text-[#00ffcc] tracking-wider">
+        <div class="mt-2.5 sm:mt-3 bg-[#140024] border-2 border-[#00e5ff] rounded px-2 py-1 shadow-inner">
+          <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();" class="font-vt text-base sm:text-xl text-[#00ffcc] tracking-wider">
             ✦ Bem-vindo à L&amp;M Shop! ✦ Entrega rápida de Robux e Godlys/Sets no MM2 ✦ Atendimento oficial das 09:30 às 00:00 (Horário de Brasília) ✦ Abra seu ticket no Discord Oficial! ✦ Não esqueça de assinar nosso Livro de Visitas (Scraps)!! ✦
           </marquee>
         </div>
       </div>
     </header>
 
-    <!-- 2. GRID DE 2 COLUNAS RETRÔ (ESQUERDA: PERFIL, MSN, WINAMP, CONTADOR | DIREITA: ABAS, CONTEÚDO, SCRAPS) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- 2. GRID DE 2 COLUNAS RETRÔ (1 COLUNA NO CELULAR, 2 COLUNAS NO DESKTOP) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-start">
 
       <!-- ======================================================================
            COLUNA ESQUERDA (4 COLUNAS): PERFIL ORKUT, MSN, WINAMP, BLINKIES & ODÔMETRO
            ====================================================================== -->
-      <aside class="lg:col-span-4 space-y-4">
+      <aside class="lg:col-span-4 space-y-3.5 sm:space-y-4">
 
         <!-- JANELA 1: PERFIL DA LOJA + STATUS MSN + SELOS ORKUT -->
         <div class="win98-box overflow-hidden">
           <div class="win-title-pink px-3 py-1 flex items-center justify-between text-xs">
             <span>♥ Perfil_L&amp;M_Shop.orkut</span>
-            <span class="text-[10px]">[2006]</span>
+            <span class="text-[10px]">[2026]</span>
           </div>
 
           <div class="p-3.5 text-center space-y-3">
-            <!-- Avatar logo.png REDONDO em moldura brilhante anos 2000 -->
+            <!-- Avatar logo.png REDONDO em moldura brilhante -->
             <div class="relative inline-block p-1.5 rounded-full bg-gradient-to-tr from-pink-500 via-yellow-300 to-cyan-400 shadow-md">
               <img
                 src="logo.png"
                 onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=300&amp;q=80'"
                 alt="L&M Shop Avatar"
-                class="w-28 h-28 rounded-full object-cover border-2 border-white bg-pink-100 block"
+                class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white bg-pink-100 block"
               />
               <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap bg-pink-600 text-white font-pixel text-[7px] px-2 py-0.5 rounded-full border border-white shadow">
                 MM2 &amp; RBX
@@ -508,11 +500,11 @@
                 <span class="blink-2000s">●</span> 100%<br>SEGURO
               </div>
               <div class="blinkie-88x31 bg-gradient-to-r from-purple-700 to-pink-600 text-white">
-                L&amp;M SHOP<br>2006 ♥
+                L&amp;M SHOP<br>2026 ♥
               </div>
             </div>
 
-            <!-- Contador Odômetro Digital -->
+            <!-- Contador Odômetro Digital (Mínimo 60) -->
             <div class="border-t-2 border-dotted border-pink-400 pt-2.5">
               <p class="text-[11px] font-bold text-purple-900 dark:text-pink-200 mb-1">
                 👁️ Visitante número:
@@ -529,32 +521,32 @@
       <!-- ======================================================================
            COLUNA DIREITA (8 COLUNAS): ABAS ESTILO PASTAS ANTIGAS + LIVRO DE VISITAS
            ====================================================================== -->
-      <main class="lg:col-span-8 space-y-4">
+      <main class="lg:col-span-8 space-y-3.5 sm:space-y-4">
 
         <!-- NAVEGAÇÃO POR ABAS ESTILO PASTAS ANTIGAS DO NAVEGADOR -->
         <div>
-          <nav class="flex flex-wrap gap-1 px-1.5" aria-label="Abas da L&M Shop">
-            <button onclick="openFolderTab('links', this)" class="folder-tab active px-3 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <nav class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1 px-1" aria-label="Abas da L&M Shop">
+            <button onclick="openFolderTab('links', this)" class="folder-tab active px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
               <span>🔗</span> Links Oficiais
             </button>
-            <button onclick="openFolderTab('regras', this)" class="folder-tab px-3 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+            <button onclick="openFolderTab('regras', this)" class="folder-tab px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
               <span>📜</span> Regras
             </button>
-            <button onclick="openFolderTab('pix', this)" class="folder-tab px-3 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+            <button onclick="openFolderTab('pix', this)" class="folder-tab px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
               <span>💎</span> Apoiar PIX
             </button>
-            <button onclick="openFolderTab('parceira', this)" class="folder-tab px-3 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+            <button onclick="openFolderTab('parceira', this)" class="folder-tab px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
               <span>🤝</span> Parceira
             </button>
           </nav>
 
           <!-- CONTEÚDO DA JANELA DE ABAS -->
-          <div class="win98-box p-4 sm:p-5 rounded-tl-none">
+          <div class="win98-box p-3.5 sm:p-5 sm:rounded-tl-none">
 
             <!-- ABA 1: LINKS OFICIAIS (DISCORD & TIKTOK) -->
             <section id="panel-links" class="folder-panel space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dotted border-pink-400 pb-2">
-                <h2 class="font-pixel text-xs sm:text-sm text-pink-700 dark:text-pink-300">
+                <h2 class="font-pixel text-[11px] sm:text-sm text-pink-700 dark:text-pink-300 leading-snug">
                   ★ CANAIS OFICIAIS L&amp;M SHOP ★
                 </h2>
                 <span class="text-[11px] bg-yellow-200 text-rose-950 font-bold px-2 py-0.5 rounded border border-pink-400">
@@ -563,8 +555,8 @@
               </div>
 
               <!-- Card Retrô Discord -->
-              <div class="bg-white/90 dark:bg-[#2c1236] border-2 border-dashed border-indigo-500 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-                <div class="flex items-center gap-3 text-center sm:text-left">
+              <div class="bg-white/90 dark:bg-[#2c1236] border-2 border-dashed border-indigo-500 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 text-center sm:text-left">
                   <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-700 text-white flex items-center justify-center text-2xl border-2 border-white shadow shrink-0">
                     💬
                   </div>
@@ -580,14 +572,14 @@
                     </p>
                   </div>
                 </div>
-                <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="y2k-action-btn px-4 py-2 text-xs whitespace-nowrap">
+                <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="y2k-action-btn w-full sm:w-auto text-center px-4 py-2 text-xs whitespace-nowrap">
                   Entrar no Discord ►
                 </a>
               </div>
 
               <!-- Card Retrô TikTok -->
-              <div class="bg-white/90 dark:bg-[#2c1236] border-2 border-dashed border-pink-500 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-                <div class="flex items-center gap-3 text-center sm:text-left">
+              <div class="bg-white/90 dark:bg-[#2c1236] border-2 border-dashed border-pink-500 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 text-center sm:text-left">
                   <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-700 text-white flex items-center justify-center text-2xl border-2 border-white shadow shrink-0">
                     🎵
                   </div>
@@ -603,7 +595,7 @@
                     </p>
                   </div>
                 </div>
-                <a href="https://www.tiktok.com/@lm.shopp__" target="_blank" rel="noopener noreferrer" class="y2k-action-btn px-4 py-2 text-xs whitespace-nowrap">
+                <a href="https://www.tiktok.com/@lm.shopp__" target="_blank" rel="noopener noreferrer" class="y2k-action-btn w-full sm:w-auto text-center px-4 py-2 text-xs whitespace-nowrap">
                   Abrir TikTok ►
                 </a>
               </div>
@@ -630,7 +622,7 @@
             <!-- ABA 2: REGRAS (SERVER & SHOP) -->
             <section id="panel-regras" class="folder-panel hidden space-y-3.5">
               <div class="border-b-2 border-dotted border-pink-400 pb-2">
-                <h2 class="font-pixel text-xs sm:text-sm text-pink-700 dark:text-pink-300">
+                <h2 class="font-pixel text-[11px] sm:text-sm text-pink-700 dark:text-pink-300 leading-snug">
                   📜 REGRAS OFICIAIS DO SERVER &amp; SHOP
                 </h2>
               </div>
@@ -667,7 +659,7 @@
             <!-- ABA 3: APOIAR VIA PIX -->
             <section id="panel-pix" class="folder-panel hidden space-y-3.5">
               <div class="border-b-2 border-dotted border-pink-400 pb-2">
-                <h2 class="font-pixel text-xs sm:text-sm text-pink-700 dark:text-pink-300">
+                <h2 class="font-pixel text-[11px] sm:text-sm text-pink-700 dark:text-pink-300 leading-snug">
                   💎 APOIE A L&amp;M SHOP VIA PIX
                 </h2>
               </div>
@@ -682,7 +674,7 @@
                   <code id="pixKeyText" class="block font-mono text-xs sm:text-sm font-bold text-rose-950 dark:text-pink-200 my-1.5 select-all break-all">
                     lmshop.oficial@gmail.com
                   </code>
-                  <button onclick="copyPixKey()" class="y2k-action-btn px-4 py-1.5 text-xs">
+                  <button onclick="copyPixKey()" class="y2k-action-btn w-full sm:w-auto px-4 py-1.5 text-xs">
                     📋 Copiar Chave PIX
                   </button>
                 </div>
@@ -692,13 +684,13 @@
             <!-- ABA 4: LOJA PARCEIRA -->
             <section id="panel-parceira" class="folder-panel hidden space-y-3.5">
               <div class="border-b-2 border-dotted border-pink-400 pb-2">
-                <h2 class="font-pixel text-xs sm:text-sm text-pink-700 dark:text-pink-300">
+                <h2 class="font-pixel text-[11px] sm:text-sm text-pink-700 dark:text-pink-300 leading-snug">
                   🤝 LOJA PARCEIRA OFICIAL
                 </h2>
               </div>
 
               <div class="bg-white/90 dark:bg-[#2c1236] border-2 border-dashed border-cyan-500 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 text-center sm:text-left">
                   <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center text-2xl border-2 border-white shadow shrink-0">
                     🌟
                   </div>
@@ -709,7 +701,7 @@
                     </p>
                   </div>
                 </div>
-                <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="y2k-action-btn px-4 py-2 text-xs whitespace-nowrap">
+                <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="y2k-action-btn w-full sm:w-auto text-center px-4 py-2 text-xs whitespace-nowrap">
                   Ver no Discord ►
                 </a>
               </div>
@@ -725,7 +717,7 @@
             <span class="text-[10px]">Deixe seu recado!</span>
           </div>
 
-          <div class="p-4 space-y-3">
+          <div class="p-3.5 sm:p-4 space-y-3">
             <form onsubmit="addScrap(event)" class="flex flex-col sm:flex-row gap-2">
               <input
                 id="scrapName"
@@ -733,7 +725,7 @@
                 maxlength="24"
                 required
                 placeholder="Seu nick (ex: ~*Princesa_MM2*~)"
-                class="sm:w-1/3 px-2.5 py-1.5 text-xs bg-white dark:bg-[#16081c] border-2 border-pink-400 rounded focus:outline-none focus:border-cyan-400"
+                class="w-full sm:w-1/3 px-2.5 py-2 sm:py-1.5 text-xs bg-white dark:bg-[#16081c] border-2 border-pink-400 rounded focus:outline-none focus:border-cyan-400"
               />
               <input
                 id="scrapMsg"
@@ -741,9 +733,9 @@
                 maxlength="120"
                 required
                 placeholder="Escreva um scrap fofo para a L&M Shop..."
-                class="flex-1 px-2.5 py-1.5 text-xs bg-white dark:bg-[#16081c] border-2 border-pink-400 rounded focus:outline-none focus:border-cyan-400"
+                class="w-full sm:flex-1 px-2.5 py-2 sm:py-1.5 text-xs bg-white dark:bg-[#16081c] border-2 border-pink-400 rounded focus:outline-none focus:border-cyan-400"
               />
-              <button type="submit" class="y2k-action-btn px-4 py-1.5 text-xs whitespace-nowrap">
+              <button type="submit" class="y2k-action-btn w-full sm:w-auto px-4 py-2 sm:py-1.5 text-xs whitespace-nowrap">
                 Enviar Scrap ✉️
               </button>
             </form>
@@ -757,10 +749,10 @@
       </main>
     </div>
 
-    <!-- RODAPÉ RETRÔ -->
-    <footer class="win98-box p-3 text-center text-xs text-purple-950 dark:text-pink-200">
+    <!-- RODAPÉ COM ASSINATURA DO CRIADOR -->
+    <footer class="win98-box p-3 text-center text-xs text-purple-950 dark:text-pink-200 space-y-1">
       <p class="font-bold">
-        ~* L&amp;M Shop *~ © 2006–2026 • Melhor visualizado no Internet Explorer 6.0 em 1024x768 ✨
+        ~* L&amp;M Shop *~ • Criado por <span class="text-pink-600 dark:text-cyan-300">ay.sousz</span> ✨
       </p>
     </footer>
   </div>
@@ -926,9 +918,13 @@
       }
     });
 
-    // 10. Odômetro de Visitas
+    // 10. Odômetro de Visitas (mínimo de 60)
     (function initOdometer() {
-      let count = parseInt(localStorage.getItem('lm_visits') || '14829', 10) + 1;
+      let savedCount = parseInt(localStorage.getItem('lm_visits') || '59', 10);
+      if (isNaN(savedCount) || savedCount < 59) {
+        savedCount = 59;
+      }
+      const count = savedCount + 1;
       localStorage.setItem('lm_visits', count);
       const digits = String(count).padStart(6, '0').split('');
       const box = document.getElementById('odometerBox');
