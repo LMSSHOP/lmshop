@@ -1,0 +1,70 @@
+<!-- JANELA: LIVRO DE VISITAS (SCRAPS SALVOS NO LOCALSTORAGE) -->
+<section class="win98-box overflow-hidden">
+  <div class="win-title-pink px-3 py-1.5 flex items-center justify-between text-xs">
+    <span>📖 Livro de Visitas (Scraps do Orkut)</span>
+    <span id="scrapCountBadge" class="bg-white/20 px-2 py-0.5 rounded text-[10px]">0 scraps</span>
+  </div>
+
+  <div class="p-3.5 sm:p-5 space-y-4">
+    <!-- Formulário para enviar novo Scrap -->
+    <form id="scrapForm" onsubmit="adicionarScrap(event)" class="bg-white/90 dark:bg-[#2c1236] border-2 border-dashed border-pink-400 rounded-lg p-3 space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div>
+          <label for="scrapNome" class="block text-[11px] font-bold text-pink-800 dark:text-pink-200 mb-0.5">
+            Seu Nick / Nome:
+          </label>
+          <input
+            type="text"
+            id="scrapNome"
+            maxlength="25"
+            required
+            placeholder="Ex: ~*Aninha_MM2*~"
+            class="w-full px-2.5 py-1.5 text-xs bg-pink-50 dark:bg-[#1a0822] border-2 border-pink-300 dark:border-pink-700 rounded focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+        <div>
+          <label for="scrapHumor" class="block text-[11px] font-bold text-pink-800 dark:text-pink-200 mb-0.5">
+            Humor / Selo:
+          </label>
+          <select
+            id="scrapHumor"
+            class="w-full px-2.5 py-1.5 text-xs bg-pink-50 dark:bg-[#1a0822] border-2 border-pink-300 dark:border-pink-700 rounded focus:outline-none focus:border-cyan-400"
+          >
+            <option value="💖 Comprei e recomendo!">💖 Comprei e recomendo!</option>
+            <option value="⚡ Entrega super rápida!">⚡ Entrega super rápida!</option>
+            <option value="🗡️ Amei minhas Godlys!">🗡️ Amei minhas Godlys!</option>
+            <option value="🦋 Passando pra dar oi~">🦋 Passando pra dar oi~</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="scrapMensagem" class="block text-[11px] font-bold text-pink-800 dark:text-pink-200 mb-0.5">
+          Deixe seu recado (Scrap):
+        </label>
+        <textarea
+          id="scrapMensagem"
+          rows="2"
+          maxlength="220"
+          required
+          placeholder="Escreva seu scrap aqui... (Fica salvo no navegador!)"
+          class="w-full px-2.5 py-1.5 text-xs bg-pink-50 dark:bg-[#1a0822] border-2 border-pink-300 dark:border-pink-700 rounded focus:outline-none focus:border-cyan-400 resize-none"
+        ></textarea>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <span class="text-[10px] text-purple-800 dark:text-pink-300">
+          💾 Salvo automaticamente neste navegador
+        </span>
+        <button type="submit" class="y2k-action-btn px-4 py-1.5 text-xs">
+          ✉️ Enviar Scrap
+        </button>
+      </div>
+    </form>
+
+    <!-- Lista onde os Scraps salvos aparecem -->
+    <div id="scrapsList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+      <!-- Preenchido automaticamente pelo JavaScript -->
+    </div>
+  </div>
+</section>
