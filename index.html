@@ -1,1044 +1,605 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>~* L&amp;M Shop *~ :: Especial de Natal :: MM2 &amp; Robux ::</title>
-
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&amp;M Shop — Especial de Natal • MM2 &amp; Robux</title>
+  
+  <link rel="icon" type="image/png" href="logo.png">
+  <!-- Fontes Luxuosas Editoriais: Cormorant Garamond + Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-
+  
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            retro: ['"Comic Neue"', 'Tahoma', 'Verdana', 'sans-serif'],
-            pixel: ['"Press Start 2P"', 'monospace'],
-            vt: ['"VT323"', 'monospace'],
+            sans: ['"Montserrat"', 'sans-serif'],
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'twinkle': 'twinkle 3.5s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(0.95)' },
+              '50%': { opacity: '1', transform: 'scale(1.1)' },
+            }
           }
         }
       }
-    };
+    }
   </script>
 
   <style>
-    /* ==========================================================================
-       ESTÉTICA 100% ANOS 2000 — ESPECIAL DE NATAL (ORKUT / MSN / WINAMP / WIN98)
-       ========================================================================== */
-    * {
-      box-sizing: border-box;
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23ffffff' stroke='%23d4002a' stroke-width='1.5' d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07'/><circle cx='12' cy='12' r='3' fill='%23ffd700' stroke='%23b30000' stroke-width='1'/></svg>") 12 12, auto;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Borda com brilho Ouro Rosé, Cereja e Champagne */
+    .holiday-border-glow {
+      position: relative;
     }
-
-    a, button, input, textarea, select {
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect x='3' y='8' width='18' height='13' rx='2' fill='%23e60026' stroke='%23ffffff' stroke-width='1.5'/><rect x='10' y='8' width='4' height='13' fill='%23ffd700'/><rect x='3' y='12' width='18' height='3' fill='%23ffd700'/><path d='M12 8c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z' fill='%2300b33c' stroke='%23ffffff' stroke-width='1'/></svg>") 12 12, pointer !important;
-    }
-
-    /* Scrollbar Retrô Natalina */
-    ::-webkit-scrollbar {
-      width: 12px;
-      height: 12px;
-    }
-    ::-webkit-scrollbar-track {
-      background: repeating-linear-gradient(45deg, #d4002a 0px, #d4002a 6px, #ffffff 6px, #ffffff 12px);
-      border-left: 2px solid #80001a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #1aa34a, #0b5e28);
-      border-top: 2px solid #99ffbb;
-      border-left: 2px solid #99ffbb;
-      border-right: 2px solid #042911;
-      border-bottom: 2px solid #042911;
-    }
-
-    /* Fundo Xadrez Natalino Y2K (Dia e Noite) */
-    body.y2k-pattern-bg {
-      background-color: #fff2f4;
-      background-image:
-        linear-gradient(45deg, rgba(212, 0, 42, 0.14) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(212, 0, 42, 0.14) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(16, 138, 62, 0.14) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(16, 138, 62, 0.14) 75%);
-      background-size: 26px 26px;
-      background-position: 0 0, 0 13px, 13px -13px, -13px 0;
-    }
-
-    html.dark body.y2k-pattern-bg {
-      background-color: #0b1914;
-      background-image:
-        linear-gradient(45deg, rgba(220, 20, 60, 0.16) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(220, 20, 60, 0.16) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(255, 215, 0, 0.1) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(255, 215, 0, 0.1) 75%);
-      background-size: 26px 26px;
-      background-position: 0 0, 0 13px, 13px -13px, -13px 0;
-    }
-
-    body.wallpaper-bg {
-      background-image: url('L&M.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
-
-    /* Janelas Estilo Windows 98 / XP Natalinas */
-    .win98-box {
-      background-color: #fffaf5;
-      border-top: 2px solid #ffffff;
-      border-left: 2px solid #ffffff;
-      border-right: 2px solid #7a0019;
-      border-bottom: 2px solid #7a0019;
-      box-shadow: 4px 4px 0px rgba(10, 56, 28, 0.45);
-      border-radius: 6px;
-    }
-    html.dark .win98-box {
-      background-color: #13241d;
-      border-top: 2px solid #ffd700;
-      border-left: 2px solid #ffd700;
-      border-right: 2px solid #050d09;
-      border-bottom: 2px solid #050d09;
-      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
-    }
-
-    .win-title-xmas {
-      background: linear-gradient(90deg, #b30024 0%, #e6002e 50%, #0f7a38 100%);
-      color: #ffffff;
-      font-family: 'Tahoma', sans-serif;
-      font-weight: bold;
-      text-shadow: 1px 1px 0px #4d000f;
-      border-radius: 4px 4px 0 0;
-    }
-    html.dark .win-title-xmas {
-      background: linear-gradient(90deg, #80001a 0%, #b30024 50%, #094d23 100%);
-    }
-
-    .win-title-green {
-      background: linear-gradient(90deg, #074720 0%, #11823b 60%, #d4af37 100%);
-      color: #ffffff;
-      font-family: 'Tahoma', sans-serif;
-      font-weight: bold;
-      text-shadow: 1px 1px 0px #032410;
-      border-radius: 4px 4px 0 0;
-    }
-
-    /* Botão Bevel Windows 98 / XP */
-    .retro-btn {
-      background: linear-gradient(180deg, #ffffff 0%, #ffe0e5 100%);
-      border-top: 2px solid #ffffff;
-      border-left: 2px solid #ffffff;
-      border-right: 2px solid #7a0019;
-      border-bottom: 2px solid #7a0019;
-      color: #660014;
-      font-family: 'Tahoma', sans-serif;
-      font-weight: bold;
-      border-radius: 4px;
-      transition: transform 0.05s;
-    }
-    html.dark .retro-btn {
-      background: linear-gradient(180deg, #244738 0%, #152b22 100%);
-      border-top: 2px solid #ffd700;
-      border-left: 2px solid #ffd700;
-      border-right: 2px solid #060f0b;
-      border-bottom: 2px solid #060f0b;
-      color: #fff3cc;
-    }
-    .retro-btn:active {
-      border-top: 2px solid #7a0019;
-      border-left: 2px solid #7a0019;
-      border-right: 2px solid #ffffff;
-      border-bottom: 2px solid #ffffff;
-      transform: translate(1px, 1px);
-    }
-
-    /* Botão Glossy Vermelho & Ouro Y2K */
-    .y2k-action-btn {
-      background: linear-gradient(180deg, #ff4d6d 0%, #d90429 50%, #8d0801 100%);
-      border: 2px solid #fff3b0;
-      outline: 2px solid #0f5c2e;
-      color: #ffffff;
-      font-weight: bold;
-      text-shadow: 1px 1px 0px #4d000d;
-      box-shadow: 3px 3px 0px #083319;
-      border-radius: 6px;
-    }
-    .y2k-action-btn:hover {
-      background: linear-gradient(180deg, #38b000 0%, #008000 50%, #004b23 100%);
-      outline-color: #b30024;
-    }
-    .y2k-action-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #083319;
-    }
-
-    /* Texto Glitter Natalino Animado */
-    @keyframes glitterAnim {
-      0% { background-position: 0% 50%; filter: drop-shadow(0 0 3px #ff1a40); }
-      50% { background-position: 100% 50%; filter: drop-shadow(0 0 6px #ffd700); }
-      100% { background-position: 0% 50%; filter: drop-shadow(0 0 3px #1aff66); }
-    }
-    .glitter-title {
-      background: linear-gradient(90deg, #e60026, #ffd700, #00b33c, #ffffff, #ff1a40, #ffd700);
-      background-size: 300% 300%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: glitterAnim 3s linear infinite;
-      -webkit-text-stroke: 0.7px #33000a;
-    }
-
-    /* Piscar Clássico <blink> */
-    @keyframes retroBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.25; }
-    }
-    .blink-2000s {
-      animation: retroBlink 1.1s infinite;
-    }
-
-    /* Pisca-Pisca de Natal no Topo */
-    @keyframes bulbGlowA {
-      0%, 100% { opacity: 1; transform: scale(1.1); }
-      50% { opacity: 0.35; transform: scale(0.95); }
-    }
-    @keyframes bulbGlowB {
-      0%, 100% { opacity: 0.35; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.1); }
-    }
-    .xmas-bulb-a { animation: bulbGlowA 1.2s infinite; }
-    .xmas-bulb-b { animation: bulbGlowB 1.2s infinite; }
-
-    /* Tremor "Chamar Atenção" do MSN */
-    @keyframes msnNudgeShake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      10% { transform: translate(-8px, -5px) rotate(-1deg); }
-      20% { transform: translate(8px, 4px) rotate(1deg); }
-      30% { transform: translate(-7px, 5px) rotate(-1deg); }
-      40% { transform: translate(7px, -4px) rotate(1deg); }
-      50% { transform: translate(-5px, -3px) rotate(0deg); }
-      60% { transform: translate(5px, 3px) rotate(1deg); }
-      70% { transform: translate(-4px, 4px) rotate(-1deg); }
-      80% { transform: translate(4px, -3px) rotate(0deg); }
-    }
-    .nudge-running {
-      animation: msnNudgeShake 0.55s ease-in-out 2;
-    }
-
-    /* Blinkies 88x31 Animados */
-    .blinkie-88x31 {
-      width: 88px;
-      height: 31px;
-      border: 1px solid #000000;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8), inset -1px -1px 0 rgba(0, 0, 0, 0.6);
-      font-family: 'VT323', monospace;
-      font-size: 13px;
-      line-height: 0.95;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-weight: bold;
-      user-select: none;
-    }
-
-    /* Abas Estilo Pasta Antiga Natalina */
-    .folder-tab {
-      background: #ffe0e5;
-      border-top: 2px solid #d90429;
-      border-left: 2px solid #d90429;
-      border-right: 2px solid #7a0019;
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
-      color: #7a0019;
-      font-family: 'Tahoma', sans-serif;
-      font-weight: bold;
-    }
-    html.dark .folder-tab {
-      background: #1d382d;
-      border-top: 2px solid #ffd700;
-      border-left: 2px solid #ffd700;
-      border-right: 2px solid #060f0b;
-      color: #ffe699;
-    }
-    .folder-tab.active {
-      background: #fffaf5;
-      color: #0f7a38;
-      transform: translateY(2px);
-      box-shadow: 0 -2px 0 #ffd700;
-    }
-    html.dark .folder-tab.active {
-      background: #13241d;
-      color: #ffd700;
-    }
-
-    /* Winamp Skin Natalina */
-    .winamp-shell {
-      background: linear-gradient(180deg, #59111d 0%, #1d3327 100%);
-      border-top: 2px solid #ffd700;
-      border-left: 2px solid #ffd700;
-      border-right: 2px solid #0b0c10;
-      border-bottom: 2px solid #0b0c10;
-      border-radius: 6px;
-      box-shadow: 4px 4px 0px rgba(0, 30, 10, 0.65);
-    }
-    .winamp-lcd {
-      background: #041209;
-      border: 2px inset #b89628;
-      color: #00ff55;
-      text-shadow: 0 0 4px #00ff55;
-    }
-
-    /* Rastro de Flocos / Estrelas do Cursor */
-    .cursor-sparkle {
-      position: fixed;
+    .holiday-border-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 3rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.75), rgba(244, 63, 94, 0.75), rgba(244, 114, 182, 0.65), rgba(253, 224, 71, 0.7));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
       pointer-events: none;
-      z-index: 9999;
-      user-select: none;
-      animation: sparkleDrop 0.9s forwards ease-out;
-    }
-    @keyframes sparkleDrop {
-      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
-      100% { opacity: 0; transform: translate(var(--dx, 0px), 36px) scale(0.25) rotate(180deg); }
     }
 
-    /* Neve Caindo na Tela */
+    /* Partículas de Neve Sutil */
     .snowflake {
       position: fixed;
-      top: -25px;
-      pointer-events: none;
-      z-index: 40;
-      user-select: none;
+      top: -20px;
       color: #ffffff;
-      text-shadow: 0 0 4px rgba(180, 0, 30, 0.45);
-      animation: snowFall linear forwards;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      text-shadow: 0 0 8px rgba(255, 228, 230, 0.85);
+      animation: snowfall linear infinite;
     }
-    @keyframes snowFall {
-      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.95; }
-      100% { transform: translateY(105vh) translateX(var(--drift, 20px)) rotate(360deg); opacity: 0.2; }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--snow-opacity, 0.65);
+      }
+      88% {
+        opacity: var(--snow-opacity, 0.65);
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--snow-drift, 25px)) rotate(360deg);
+        opacity: 0;
+      }
     }
   </style>
 </head>
+<body class="min-h-screen text-slate-800 dark:text-rose-50 font-sans flex flex-col justify-between items-center relative overflow-x-hidden transition-colors duration-500 select-none bg-cover bg-center bg-fixed" style="background-image: url('L&M.jpg');">
 
-<body id="mainBody" class="y2k-pattern-bg min-h-screen font-retro text-red-950 dark:text-amber-50 py-2.5 sm:py-3 px-2.5 sm:px-4 overflow-x-hidden transition-colors duration-200">
+  <!-- Camadas atmosféricas de Inverno Rosé & Veludo Natalino -->
+  <div class="fixed inset-0 bg-gradient-to-br from-rose-100/65 via-amber-50/45 to-pink-100/65 dark:from-[#12040a]/90 dark:via-[#1a0711]/88 dark:to-[#0f050d]/92 pointer-events-none transition-all duration-500 z-0"></div>
+  <!-- Luzes ambientais quentes (Champagne & Cereja) -->
+  <div class="fixed -top-24 -left-24 w-96 h-96 bg-rose-400/25 dark:bg-rose-700/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-24 w-80 h-80 bg-amber-300/20 dark:bg-amber-500/10 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed -bottom-24 left-1/4 w-80 h-80 bg-pink-400/20 dark:bg-rose-900/25 rounded-full blur-3xl pointer-events-none z-0"></div>
 
-  <!-- Véu sutil quando o wallpaper L&M.jpg estiver ativo -->
-  <div id="wallpaperOverlay" class="hidden fixed inset-0 bg-red-50/60 dark:bg-[#091711]/80 pointer-events-none z-0"></div>
+  <!-- Container da Neve -->
+  <div id="snowContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-[5]"></div>
 
-  <!-- Áudio Oficial L&M SHOP.mp3 (25% volume) -->
+  <!-- Elemento de Áudio -->
   <audio id="bgMusic" loop preload="auto" playsinline>
-    <source src="L&amp;M SHOP.mp3" type="audio/mpeg" />
+    <source src="L&M SHOP.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Balão de Notificação estilo MSN Messenger Natalino -->
-  <div id="msnPopup" class="fixed bottom-3 right-3 left-3 sm:left-auto z-50 hidden sm:max-w-xs win98-box overflow-hidden">
-    <div class="win-title-green px-2.5 py-1 flex items-center justify-between text-xs">
-      <span class="flex items-center gap-1.5">🎄 MSN Messenger Natal</span>
-      <button onclick="closeMsnPopup()" class="retro-btn px-1.5 text-[10px] leading-none">X</button>
-    </div>
-    <div class="p-3 bg-gradient-to-b from-[#fff5f5] to-[#ffffff] dark:from-[#163024] dark:to-[#0f2119] flex items-start gap-2.5">
-      <span class="text-2xl animate-bounce">🎅</span>
-      <div>
-        <p class="text-[11px] font-bold text-red-700 dark:text-amber-300">lmshop.natal2026@hotmail.com diz:</p>
-        <p id="msnPopupText" class="text-xs text-gray-900 dark:text-gray-100 mt-0.5">Ho Ho Ho! Pronto!</p>
-      </div>
-    </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900/95 dark:bg-rose-700/95 text-white px-6 py-3 rounded-full shadow-2xl border border-amber-300/40 backdrop-blur-xl text-xs font-medium tracking-wide flex items-center gap-2.5">
+    <span class="w-5 h-5 rounded-full bg-amber-400/25 flex items-center justify-center text-xs">🎄</span>
+    <span id="toast-msg">Mensagem</span>
   </div>
 
-  <!-- ========================================================================
-       PORTAL PRINCIPAL RESPONSIVO (CELULAR E COMPUTADOR)
-       ======================================================================== -->
-  <div id="portalWrapper" class="w-full max-w-5xl mx-auto relative z-10 space-y-3.5 sm:space-y-4">
-
-    <!-- 1. BANNER TOPO + PISCA-PISCA + LETREIRO MARQUEE -->
-    <header class="win98-box overflow-hidden">
-      <!-- Barra de Controles Rápidos Responsiva -->
-      <div class="win-title-xmas px-2 sm:px-3 py-1.5 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-end gap-1.5 text-xs">
-        <button onclick="toggleWallpaper()" id="wallpaperBtn" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] truncate" title="Alternar entre Fundo Natalino Y2K e Wallpaper L&M.jpg">
-          🖼️ Fundo: Natal Y2K
-        </button>
-        <button onclick="toggleSnow()" id="snowBtn" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] truncate" title="Ligar/Desligar neve caindo na tela">
-          ❄️ Neve: ON
-        </button>
-        <button onclick="toggleTheme()" id="themeBtn" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] truncate" title="Modo Dia / Noite de Natal">
-          🌙 Noite Natal
-        </button>
-        <button onclick="triggerNudge()" class="retro-btn px-2 py-1 sm:py-0.5 text-[10px] sm:text-[11px] !bg-amber-200 !text-red-800 truncate" title="Chamar atenção estilo MSN!">
-          🔔 Tocar Sino!
-        </button>
+  <!-- Main Hub Container -->
+  <main class="w-[94%] max-w-2xl my-6 sm:my-10 bg-white/70 dark:bg-[#12060c]/82 backdrop-blur-2xl rounded-[3rem] p-6 sm:p-9 shadow-[0_20px_60px_-15px_rgba(225,29,72,0.22)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.88)] relative z-10 transition-all duration-500 holiday-border-glow">
+    
+    <!-- Barra Superior Utilitária (Selo Natalino + Controles) -->
+    <div class="flex items-center justify-between gap-2 mb-6">
+      <!-- Selo MM2 & Robux com toque dourado champagne -->
+      <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 text-white text-[10px] font-bold uppercase tracking-[0.16em] px-4 py-1.5 rounded-full shadow-md shadow-rose-500/25 border border-amber-200/50">
+        <span class="text-amber-200">✦</span>
+        <span>MM2 &amp; ROBUX</span>
+        <span class="text-amber-200">❄</span>
       </div>
 
-      <!-- Fio de Pisca-Pisca de Natal -->
-      <div class="bg-[#0d2419] py-1 px-2 flex items-center justify-around border-b-2 border-amber-400 overflow-hidden select-none text-xs sm:text-sm" aria-hidden="true">
-        <span class="xmas-bulb-a text-red-500">🔴</span>
-        <span class="xmas-bulb-b text-amber-300">🟡</span>
-        <span class="xmas-bulb-a text-emerald-400">🟢</span>
-        <span class="xmas-bulb-b text-cyan-300">🔵</span>
-        <span class="xmas-bulb-a text-red-500">🔴</span>
-        <span class="xmas-bulb-b text-amber-300">🟡</span>
-        <span class="xmas-bulb-a text-emerald-400">🟢</span>
-        <span class="xmas-bulb-b text-cyan-300">🔵</span>
-        <span class="xmas-bulb-a text-red-500">🔴</span>
-        <span class="xmas-bulb-b text-amber-300">🟡</span>
-        <span class="xmas-bulb-a text-emerald-400">🟢</span>
-        <span class="xmas-bulb-b text-cyan-300">🔵</span>
+      <!-- Botões de Neve, Áudio e Tema -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSnow()" id="snowBtn" class="w-10 h-10 rounded-full bg-white/85 dark:bg-white/10 border border-amber-300/60 dark:border-amber-200/20 flex items-center justify-center text-base shadow-sm hover:scale-105 hover:border-rose-400 active:scale-95 transition-all text-sky-600 dark:text-sky-300" title="Ativar/Pausar Neve" aria-label="Alternar Neve">
+          ❄️
+        </button>
+        <button onclick="toggleMusic(event)" id="musicBtn" class="w-10 h-10 rounded-full bg-white/85 dark:bg-white/10 border border-rose-200/80 dark:border-white/10 flex items-center justify-center text-base shadow-sm hover:scale-105 hover:border-rose-400 active:scale-95 transition-all text-rose-600 dark:text-rose-300" title="Alternar Som" aria-label="Alternar Som">
+          🔊
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" class="w-10 h-10 rounded-full bg-white/85 dark:bg-white/10 border border-rose-200/80 dark:border-white/10 flex items-center justify-center text-base shadow-sm hover:scale-105 hover:border-rose-400 active:scale-95 transition-all text-rose-600 dark:text-rose-300" title="Alternar Tema" aria-label="Alternar Tema">
+          🌙
+        </button>
       </div>
+    </div>
 
-      <!-- Conteúdo do Banner Principal -->
-      <div class="p-3.5 sm:p-5 bg-gradient-to-r from-[#ffe0e5] via-[#fffdf0] to-[#dcfce7] dark:from-[#2b0b12] dark:via-[#182920] dark:to-[#0f2e1c] text-center relative">
-        <div class="inline-block bg-white/95 dark:bg-black/60 border-2 border-dotted border-red-600 px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-emerald-900 dark:text-amber-200 mb-1.5">
-          🎅 ~* Especial de Natal 2026 :: Robux &amp; Murder Mystery 2 *~ 🎄
+    <!-- Header / Perfil Editorial Natalino -->
+    <header class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 pb-6 border-b border-rose-900/10 dark:border-amber-200/10">
+      <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 animate-float">
+        <!-- Halo dourado e cereja -->
+        <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-amber-300 via-rose-500 to-pink-400 opacity-80 blur-sm"></div>
+        
+        <!-- Detalhe sutil de gorro/laço natalino no topo esquerdo -->
+        <span class="absolute -top-3 -left-2 text-2xl -rotate-12 z-20 drop-shadow-md pointer-events-none" aria-hidden="true">🎅</span>
+        
+        <img src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'" alt="L&M Shop Logo" class="relative w-full h-full rounded-full object-cover border-[3px] border-amber-100 dark:border-amber-200/40 shadow-xl">
+        
+        <!-- Status Dinâmico + Relógio sobreposto -->
+        <div id="statusWrapper" class="absolute -bottom-1.5 -right-3 sm:-right-4 flex items-center gap-1.5 bg-white/95 dark:bg-slate-950/95 border-2 border-amber-300/70 dark:border-amber-400/30 px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-md whitespace-nowrap">
+          <div id="statusBadge" class="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
+            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="statusText">ONLINE</span>
+          </div>
+          <span class="text-slate-300 dark:text-white/25 text-[10px]">•</span>
+          <span id="liveClock" class="text-[9px] font-semibold tracking-[0.06em] text-slate-700 dark:text-rose-200/90 tabular-nums">09:30 BRT</span>
         </div>
+      </div>
 
-        <h1 class="font-pixel text-lg sm:text-3xl leading-relaxed tracking-wide">
-          <span class="text-red-600">🎄</span>
-          <span class="glitter-title">L&amp;M Shop</span>
-          <span class="text-amber-400">⭐</span>
+      <div class="text-center sm:text-left flex-1">
+        <div class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-rose-700 dark:text-amber-300/90 mb-1">
+          <span>୨୧</span> <span>Edição de Natal • MM2 &amp; Robux</span> <span>୨୧</span>
+        </div>
+        <h1 class="font-display font-bold italic text-4xl sm:text-5xl tracking-normal leading-none bg-gradient-to-r from-slate-900 via-rose-700 to-amber-700 dark:from-amber-100 dark:via-rose-200 dark:to-pink-300 bg-clip-text text-transparent pb-1">
+          L&amp;M Shop
         </h1>
-
-        <p class="text-xs sm:text-sm font-bold text-red-900 dark:text-amber-100 mt-1 px-1">
-          ❄️°•°• Presenteie seu inventário neste Natal com Robux &amp; Godlys/Sets no MM2! •°•°❄️
+        <p class="text-xs sm:text-[13px] text-slate-700 dark:text-rose-100/85 font-normal tracking-[0.015em] mt-2 leading-relaxed">
+          Neste fim de ano, sua conta e seu inventário merecem <span class="font-display italic font-semibold text-base text-rose-700 dark:text-amber-300">brilhar</span>! <strong class="font-semibold text-rose-700 dark:text-rose-300">Robux</strong> com entrega rápida e segura, além de Godlys, Sets, Armas e Pets exclusivos no MM2 pelos melhores preços. 🎄✨
         </p>
-
-        <!-- Letreiro Marquee Clássico Natalino -->
-        <div class="mt-2.5 sm:mt-3 bg-[#1a0509] border-2 border-[#ffd700] rounded px-2 py-1 shadow-inner">
-          <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();" class="font-vt text-base sm:text-xl text-[#ffd700] tracking-wider">
-            🎄 Ho Ho Ho! Feliz Natal na L&amp;M Shop! 🎁 Entrega rápida de Robux e Godlys/Sets no MM2 ❄️ Atendimento oficial das 09:30 às 00:00 (Horário de Brasília) 🎅 Abra seu ticket de Natal no Discord Oficial! ⭐ Deixe seu recado natalino no Livro de Visitas!!
-          </marquee>
+        
+        <!-- Selos de Destaque -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-4">
+          <span class="text-[10px] font-medium tracking-[0.08em] uppercase bg-white/85 dark:bg-rose-500/15 text-rose-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-400/25 px-3.5 py-1 rounded-full shadow-sm">
+            🎁 Robux &amp; MM2
+          </span>
+          <span class="text-[10px] font-medium tracking-[0.08em] uppercase bg-white/85 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200 border border-rose-300/60 dark:border-rose-400/25 px-3.5 py-1 rounded-full shadow-sm">
+            ⚡ Entrega Rápida
+          </span>
+          <span class="text-[10px] font-medium tracking-[0.08em] uppercase bg-white/85 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200 border border-rose-300/60 dark:border-rose-400/25 px-3.5 py-1 rounded-full shadow-sm">
+            🛡️ 100% Seguro
+          </span>
         </div>
       </div>
     </header>
 
-    <!-- 2. GRID DE 2 COLUNAS RETRÔ (1 COLUNA NO CELULAR, 2 COLUNAS NO DESKTOP) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-start">
+    <!-- Menu de Navegação Segmentado -->
+    <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-6 p-2 rounded-[2rem] bg-rose-950/5 dark:bg-white/5 border border-amber-300/40 dark:border-white/10">
+      <button onclick="switchTab('links', this)" class="tab-btn active flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 text-white shadow-md shadow-rose-500/25">
+        <span>🎄</span> <span>Links</span>
+      </button>
+      <button onclick="switchTab('regras', this)" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all text-slate-700 dark:text-rose-100/80 hover:bg-white/60 dark:hover:bg-white/10">
+        <span>📜</span> <span>Regras</span>
+      </button>
+      <button onclick="switchTab('apoio', this)" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all text-slate-700 dark:text-rose-100/80 hover:bg-white/60 dark:hover:bg-white/10">
+        <span>✨</span> <span>Apoiar PIX</span>
+      </button>
+      <button onclick="switchTab('parceira', this)" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all text-slate-700 dark:text-rose-100/80 hover:bg-white/60 dark:hover:bg-white/10">
+        <span>🤝</span> <span>Parceira</span>
+      </button>
+    </nav>
 
-      <!-- ======================================================================
-           COLUNA ESQUERDA (4 COLUNAS): PERFIL ORKUT, MSN, WINAMP, BLINKIES & ODÔMETRO
-           ====================================================================== -->
-      <aside class="lg:col-span-4 space-y-3.5 sm:space-y-4">
-
-        <!-- JANELA 1: PERFIL DA LOJA + GORRO DE NATAL + STATUS MSN + SELOS ORKUT -->
-        <div class="win98-box overflow-hidden">
-          <div class="win-title-xmas px-3 py-1 flex items-center justify-between text-xs">
-            <span>🎅 Perfil Natalino L&amp;M</span>
-            <span class="text-[10px]">[Dez/2026]</span>
+    <!-- Conteúdo 1: Links Oficiais -->
+    <section id="tab-links" class="tab-content block space-y-3.5 animate-fade-in">
+      <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:px-5 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 hover:border-rose-400 dark:hover:border-amber-300/50 hover:bg-white dark:hover:bg-white/[0.08] transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-2xl shadow-md shadow-indigo-500/25 group-hover:scale-105 group-hover:rotate-3 transition-transform flex-shrink-0">
+            💬
           </div>
-
-          <div class="p-3.5 text-center space-y-3">
-            <!-- Avatar logo.png REDONDO com Gorro de Papai Noel -->
-            <div class="relative inline-block p-1.5 rounded-full bg-gradient-to-tr from-red-600 via-amber-300 to-emerald-600 shadow-md mt-2">
-              <!-- Gorro de Natal Flutuante -->
-              <span class="absolute -top-4 -left-2 text-3xl sm:text-4xl -rotate-12 select-none drop-shadow" aria-hidden="true">🎅</span>
-              <img
-                src="logo.png"
-                onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=300&amp;q=80'"
-                alt="L&M Shop Avatar Natal"
-                class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white bg-red-100 block"
-              />
-              <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-700 text-amber-200 font-pixel text-[7px] px-2 py-0.5 rounded-full border border-amber-300 shadow">
-                🎄 NATAL 2026
-              </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display font-bold italic text-xl sm:text-[22px] tracking-wide text-slate-900 dark:text-white leading-tight">Servidor no Discord</h3>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] bg-amber-400/20 text-amber-800 dark:text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">OFICIAL ✦</span>
             </div>
-
-            <div>
-              <h2 class="font-bold text-lg text-red-700 dark:text-amber-300 leading-tight">~* L&amp;M Shop *~</h2>
-              <p class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">Edição Especial de Natal • Brasil (BRT)</p>
-            </div>
-
-            <!-- Widget MSN Messenger ligado ao Horário Real de Brasília (09:30 às 00:00) -->
-            <div class="bg-[#f0fdf4] dark:bg-[#0e261b] border-2 border-[#16a34a] rounded-lg p-2.5 text-left shadow-inner">
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <div class="flex items-center gap-1.5">
-                  <span id="msnStatusDot" class="w-3 h-3 rounded-full bg-emerald-500 border border-black inline-block animate-pulse"></span>
-                  <span id="msnStatusLabel" class="text-xs font-bold text-emerald-800 dark:text-emerald-300">MSN: ONLINE</span>
-                </div>
-                <span id="brasiliaClock" class="font-vt text-base bg-white dark:bg-black/60 text-red-800 dark:text-amber-300 px-1.5 rounded border border-red-300">
-                  09:30 BRT
-                </span>
-              </div>
-              <p id="msnSubnick" class="text-[11px] italic text-gray-800 dark:text-gray-200 bg-white/85 dark:bg-black/40 px-2 py-1 rounded border border-emerald-200 dark:border-emerald-800">
-                🎁 Entregando presentes de MM2 &amp; Robux! (09:30 às 00:00)
-              </p>
-            </div>
-
-            <!-- Selos de Avaliação Estilo Orkut (Clicáveis) -->
-            <div class="border-t-2 border-dotted border-red-400 pt-2.5">
-              <p class="text-[11px] font-bold text-red-900 dark:text-amber-200 mb-1.5">
-                ⭐ Qualificações no Orkut (clique p/ votar):
-              </p>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button onclick="voteOrkut('confiavel')" class="retro-btn py-1.5 px-1 text-[10px] flex flex-col items-center">
-                  <span>🛡️ 100% Confiável</span>
-                  <span class="text-red-700 dark:text-amber-300 font-vt text-sm leading-none mt-0.5" id="orkut-confiavel">148</span>
-                </button>
-                <button onclick="voteOrkut('legal')" class="retro-btn py-1.5 px-1 text-[10px] flex flex-col items-center">
-                  <span>🎅 Espírito Natal</span>
-                  <span class="text-red-700 dark:text-amber-300 font-vt text-sm leading-none mt-0.5" id="orkut-legal">96</span>
-                </button>
-                <button onclick="voteOrkut('flash')" class="retro-btn py-1.5 px-1 text-[10px] flex flex-col items-center">
-                  <span>⚡ Trenó Flash</span>
-                  <span class="text-red-700 dark:text-amber-300 font-vt text-sm leading-none mt-0.5" id="orkut-flash">112</span>
-                </button>
-              </div>
-            </div>
+            <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-rose-200/75 mt-0.5">Comunidade oficial, suporte e compras de Robux &amp; MM2 via tickets</p>
           </div>
         </div>
+        <span class="w-9 h-9 rounded-full bg-rose-50 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-amber-200 group-hover:bg-rose-600 group-hover:text-white transition-colors text-sm font-medium flex-shrink-0">
+          ↗
+        </span>
+      </a>
 
-        <!-- JANELA 2: MINI PLAYER WINAMP CLÁSSICO (TOCANDO L&M SHOP.mp3 EM 25%) -->
-        <div class="winamp-shell p-2.5 text-white select-none">
-          <div class="flex items-center justify-between bg-gradient-to-r from-[#80001a] via-[#d4af37] to-[#0b5e28] px-2 py-0.5 rounded-sm mb-2 text-[9px] font-pixel">
-            <span class="text-white drop-shadow">🎄 WINAMP XMAS</span>
-            <span class="text-amber-100">VOL: 25%</span>
+      <a href="https://www.tiktok.com/@lm.shopp__" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:px-5 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 hover:border-rose-400 dark:hover:border-amber-300/50 hover:bg-white dark:hover:bg-white/[0.08] transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-600 to-pink-500 text-white flex items-center justify-center text-2xl shadow-md shadow-rose-500/25 group-hover:scale-105 group-hover:-rotate-3 transition-transform flex-shrink-0">
+            🎵
           </div>
-
-          <div class="winamp-lcd p-2 rounded mb-2">
-            <div class="flex items-center justify-between gap-2">
-              <div id="winampTimer" class="font-vt text-2xl leading-none tracking-widest">00:00</div>
-              <!-- Barras de Equalizador Natalino -->
-              <div id="winampEq" class="flex items-end gap-0.5 h-5">
-                <span class="w-1.5 bg-[#ff2a4b] h-2 transition-all duration-150"></span>
-                <span class="w-1.5 bg-[#00ff55] h-4 transition-all duration-150"></span>
-                <span class="w-1.5 bg-[#ffd700] h-3 transition-all duration-150"></span>
-                <span class="w-1.5 bg-[#00ff55] h-5 transition-all duration-150"></span>
-                <span class="w-1.5 bg-[#ff2a4b] h-2 transition-all duration-150"></span>
-                <span class="w-1.5 bg-[#ffd700] h-4 transition-all duration-150"></span>
-                <span class="w-1.5 bg-[#00ff55] h-2 transition-all duration-150"></span>
-              </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display font-bold italic text-xl sm:text-[22px] tracking-wide text-slate-900 dark:text-white leading-tight">TikTok da Loja</h3>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-400/30 px-2.5 py-0.5 rounded-full">OFICIAL ❄</span>
             </div>
-
-            <div class="mt-1.5 bg-black/90 px-1.5 py-0.5 border border-amber-700 overflow-hidden">
-              <p id="winampTrackName" class="font-vt text-sm truncate text-[#ffd700]">
-                1. L&amp;M SHOP.mp3 — Especial de Natal ❄️
-              </p>
-            </div>
-
-            <div class="w-full bg-gray-900 h-1.5 mt-1.5 border border-amber-600 overflow-hidden">
-              <div id="winampProgressBar" class="bg-gradient-to-r from-red-600 via-amber-400 to-emerald-500 h-full w-0 transition-all duration-300"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-1">
-            <button onclick="playAudioWinamp()" class="retro-btn py-1 text-xs !text-emerald-800 dark:!text-emerald-300" title="Tocar Música">▶ Play</button>
-            <button onclick="pauseAudioWinamp()" class="retro-btn py-1 text-xs !text-amber-800 dark:!text-amber-300" title="Pausar Música">⏸ Pause</button>
-            <button onclick="stopAudioWinamp()" class="retro-btn py-1 text-xs !text-red-800 dark:!text-red-300" title="Parar Música">⏹ Stop</button>
+            <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-rose-200/75 mt-0.5">Acompanhe novidades, entregas e conteúdos de Robux &amp; MM2</p>
           </div>
         </div>
+        <span class="w-9 h-9 rounded-full bg-rose-50 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-amber-200 group-hover:bg-rose-600 group-hover:text-white transition-colors text-sm font-medium flex-shrink-0">
+          ↗
+        </span>
+      </a>
+    </section>
 
-        <!-- JANELA 3: SELINHOS BLINKIES 88x31 & CONTADOR DE VISITAS ODÔMETRO -->
-        <div class="win98-box overflow-hidden">
-          <div class="win-title-green px-3 py-1 text-xs">
-            🎁 Blinkies de Natal &amp; Visitas
-          </div>
-          <div class="p-3 text-center space-y-3">
-            <!-- Blinkies 88x31 Natalinos -->
-            <div class="flex flex-wrap justify-center gap-1.5">
-              <div class="blinkie-88x31 bg-gradient-to-r from-red-700 to-red-500 text-white">
-                MM2 <span class="text-amber-300 blink-2000s">GODLYS</span>
-              </div>
-              <div class="blinkie-88x31 bg-gradient-to-r from-emerald-800 to-green-600 text-amber-200">
-                ROBUX<br>DE NATAL 🎄
-              </div>
-              <div class="blinkie-88x31 bg-gradient-to-r from-amber-600 to-yellow-500 text-red-950">
-                <span class="blink-2000s">★</span> 100%<br>SEGURO
-              </div>
-              <div class="blinkie-88x31 bg-gradient-to-r from-red-800 to-emerald-800 text-white">
-                FELIZ NATAL<br>L&amp;M 2026
-              </div>
-            </div>
-
-            <!-- Contador Odômetro Digital (Mínimo 60) -->
-            <div class="border-t-2 border-dotted border-red-400 pt-2.5">
-              <p class="text-[11px] font-bold text-red-900 dark:text-amber-200 mb-1">
-                ❄️ Visitante natalino número:
-              </p>
-              <div id="odometerBox" class="inline-flex bg-black border-2 border-amber-500 p-1 rounded gap-0.5 shadow-inner">
-                <!-- Preenchido via JS -->
-              </div>
-            </div>
-          </div>
+    <!-- Conteúdo 2: Regras -->
+    <section id="tab-regras" class="tab-content hidden space-y-4 animate-fade-in">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Card Regras do Server -->
+        <div class="p-6 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/45 dark:border-white/10 space-y-3 shadow-sm">
+          <h3 class="font-display font-bold italic text-lg tracking-wider text-rose-700 dark:text-amber-300 flex items-center justify-between border-b border-rose-500/15 pb-2">
+            <span>╭୨୧ Regras do Server</span>
+            <span>୨୧╮</span>
+          </h3>
+          <ul class="text-xs font-normal tracking-[0.015em] space-y-2.5 text-slate-700 dark:text-rose-100/85 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Spam/Flood:</strong> Evite mensagens repetitivas para não poluir os chats.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Pings:</strong> Mencione a equipe apenas em casos de real necessidade.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Respeito Absoluto:</strong> Proibido qualquer tipo de preconceito, ofensa ou conteúdo +18.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Vendas &amp; Links:</strong> Vendas paralelas e divulgação de links externos não são permitidas.</span>
+            </li>
+          </ul>
         </div>
 
-      </aside>
+        <!-- Card Regras Shop -->
+        <div class="p-6 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/45 dark:border-white/10 space-y-3 shadow-sm">
+          <h3 class="font-display font-bold italic text-lg tracking-wider text-rose-700 dark:text-amber-300 flex items-center justify-between border-b border-rose-500/15 pb-2">
+            <span>╭୨୧ Regras Shop</span>
+            <span>୨୧╮</span>
+          </h3>
+          <ul class="text-xs font-normal tracking-[0.015em] space-y-2.5 text-slate-700 dark:text-rose-100/85 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">❄</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Tickets:</strong> Abra um ticket somente se realmente tiver certeza de que vai comprar.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">❄</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Pagamentos:</strong> Confirme os dados e envie o comprovante. Tentativas de fraude geram banimento imediato.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">❄</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Reembolsos:</strong> Não realizamos reembolsos após o pedido ter sido entregue no jogo.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">❄</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Avaliações:</strong> Após receber os itens ou Robux, deixe sua avaliação para manter seu acesso liberado para futuras compras!</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <!-- ======================================================================
-           COLUNA DIREITA (8 COLUNAS): ABAS ESTILO PASTAS ANTIGAS + LIVRO DE VISITAS
-           ====================================================================== -->
-      <main class="lg:col-span-8 space-y-3.5 sm:space-y-4">
-
-        <!-- NAVEGAÇÃO POR ABAS ESTILO PASTAS ANTIGAS DO NAVEGADOR -->
+    <!-- Conteúdo 3: Apoiar PIX -->
+    <section id="tab-apoio" class="tab-content hidden animate-fade-in">
+      <div class="p-6 sm:p-7 rounded-[2.25rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 text-center space-y-4 shadow-sm">
         <div>
-          <nav class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1 px-1" aria-label="Abas da L&M Shop">
-            <button onclick="openFolderTab('links', this)" class="folder-tab active px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
-              <span>🎄</span> Links Oficiais
-            </button>
-            <button onclick="openFolderTab('regras', this)" class="folder-tab px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
-              <span>📜</span> Regras
-            </button>
-            <button onclick="openFolderTab('pix', this)" class="folder-tab px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
-              <span>🎁</span> Apoiar PIX
-            </button>
-            <button onclick="openFolderTab('parceira', this)" class="folder-tab px-2.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center justify-center sm:justify-start gap-1.5">
-              <span>🤝</span> Parceira
-            </button>
-          </nav>
+          <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.22em] text-rose-700 dark:text-amber-300 bg-amber-400/15 px-4 py-1 rounded-full mb-2">Presente de Fim de Ano ✦</span>
+          <h3 class="font-display font-bold italic text-2xl sm:text-3xl tracking-wide text-slate-900 dark:text-white">Apoie a L&amp;M Shop ❤︎</h3>
+          <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-rose-200/80 max-w-sm mx-auto mt-1 leading-relaxed">
+            Gosta da nossa loja? Você pode nos apoiar enviando qualquer valor via PIX. <span class="font-display italic text-sm text-rose-700 dark:text-amber-300">Boas festas e agradecemos imensamente!</span> 🎄
+          </p>
+        </div>
 
-          <!-- CONTEÚDO DA JANELA DE ABAS -->
-          <div class="win98-box p-3.5 sm:p-5 sm:rounded-tl-none">
-
-            <!-- ABA 1: LINKS OFICIAIS (DISCORD & TIKTOK) -->
-            <section id="panel-links" class="folder-panel space-y-3.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dotted border-red-400 pb-2">
-                <h2 class="font-pixel text-[11px] sm:text-sm text-red-700 dark:text-amber-300 leading-snug">
-                  🎅 CANAIS OFICIAIS DE NATAL ★
-                </h2>
-                <span class="text-[11px] bg-amber-200 text-red-950 font-bold px-2 py-0.5 rounded border border-red-500">
-                  Clique para acessar!
-                </span>
-              </div>
-
-              <!-- Card Retrô Discord -->
-              <div class="bg-white/95 dark:bg-[#193026] border-2 border-dashed border-emerald-600 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 text-center sm:text-left">
-                  <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-600 to-green-800 text-white flex items-center justify-center text-2xl border-2 border-amber-300 shadow shrink-0">
-                    🎄
-                  </div>
-                  <div>
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                      <h3 class="font-bold text-base sm:text-lg text-emerald-900 dark:text-emerald-200">Discord Oficial</h3>
-                      <span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded border border-red-300">
-                        TICKETS 24/7
-                      </span>
-                    </div>
-                    <p class="text-xs text-gray-800 dark:text-gray-200 mt-0.5">
-                      Garanta seus Robux e Godlys/Sets de Natal no MM2 com entrega super rápida!
-                    </p>
-                  </div>
-                </div>
-                <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="y2k-action-btn w-full sm:w-auto text-center px-4 py-2 text-xs whitespace-nowrap">
-                  Entrar no Discord ►
-                </a>
-              </div>
-
-              <!-- Card Retrô TikTok -->
-              <div class="bg-white/95 dark:bg-[#193026] border-2 border-dashed border-red-500 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 text-center sm:text-left">
-                  <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-600 to-rose-800 text-white flex items-center justify-center text-2xl border-2 border-amber-300 shadow shrink-0">
-                    🎁
-                  </div>
-                  <div>
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                      <h3 class="font-bold text-base sm:text-lg text-red-800 dark:text-amber-200">TikTok da Loja</h3>
-                      <span class="bg-amber-100 text-red-900 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-400">
-                        @lm.shopp__
-                      </span>
-                    </div>
-                    <p class="text-xs text-gray-800 dark:text-gray-200 mt-0.5">
-                      Confira provas de entregas, sorteios especiais de fim de ano e novidades!
-                    </p>
-                  </div>
-                </div>
-                <a href="https://www.tiktok.com/@lm.shopp__" target="_blank" rel="noopener noreferrer" class="y2k-action-btn w-full sm:w-auto text-center px-4 py-2 text-xs whitespace-nowrap">
-                  Abrir TikTok ►
-                </a>
-              </div>
-
-              <!-- Mini Tabela de Destaques Retrô -->
-              <div class="bg-amber-50/95 dark:bg-[#10241b] border-2 border-amber-400 rounded-lg p-3">
-                <p class="text-xs font-bold text-red-900 dark:text-amber-200 mb-2">
-                  ⭐ Por que comprar na L&amp;M Shop neste Natal?
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                  <div class="bg-white/95 dark:bg-black/40 p-2 rounded border border-red-300">
-                    <strong class="text-red-600 dark:text-red-300">⚡ Trenó Expresso:</strong> Envio rápido assim que o pagamento é confirmado.
-                  </div>
-                  <div class="bg-white/95 dark:bg-black/40 p-2 rounded border border-emerald-300">
-                    <strong class="text-emerald-700 dark:text-emerald-300">🛡️ 100% Seguro:</strong> Atendimento direto via ticket no servidor oficial.
-                  </div>
-                  <div class="bg-white/95 dark:bg-black/40 p-2 rounded border border-amber-400">
-                    <strong class="text-amber-700 dark:text-amber-300">🎄 Catálogo Top:</strong> Godlys, Sets, Armas no MM2 e Robux com ótimo preço.
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- ABA 2: REGRAS (SERVER & SHOP) -->
-            <section id="panel-regras" class="folder-panel hidden space-y-3.5">
-              <div class="border-b-2 border-dotted border-red-400 pb-2">
-                <h2 class="font-pixel text-[11px] sm:text-sm text-red-700 dark:text-amber-300 leading-snug">
-                  📜 REGRAS OFICIAIS DO SERVER &amp; SHOP
-                </h2>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <!-- Regras do Server -->
-                <div class="bg-white/95 dark:bg-[#193026] border-2 border-emerald-500 rounded-lg p-3.5 space-y-2">
-                  <div class="bg-emerald-700 text-white font-bold text-xs px-2.5 py-1 rounded">
-                    1. Regras do Server
-                  </div>
-                  <ul class="text-xs space-y-2 text-gray-800 dark:text-gray-200 leading-relaxed">
-                    <li>🔹 <b>Spam &amp; Flood:</b> Evite mensagens repetidas nos canais.</li>
-                    <li>🔹 <b>Pings:</b> Marque a equipe apenas quando precisar de ajuda.</li>
-                    <li>🔹 <b>Convivência:</b> Respeito sempre; sem preconceito, ofensas ou +18.</li>
-                    <li>🔹 <b>Divulgação:</b> Vendas paralelas e links externos não são permitidos.</li>
-                  </ul>
-                </div>
-
-                <!-- Regras da Shop -->
-                <div class="bg-white/95 dark:bg-[#193026] border-2 border-red-500 rounded-lg p-3.5 space-y-2">
-                  <div class="bg-red-700 text-white font-bold text-xs px-2.5 py-1 rounded">
-                    2. Regras da Shop
-                  </div>
-                  <ul class="text-xs space-y-2 text-gray-800 dark:text-gray-200 leading-relaxed">
-                    <li>🔸 <b>Tickets:</b> Abra apenas se tiver certeza da compra (evite tickets fantasmas).</li>
-                    <li>🔸 <b>Comprovante:</b> Envie o comprovante legível do PIX no canal do ticket.</li>
-                    <li>🔸 <b>Segurança:</b> Negocie somente com a staff oficial dentro do servidor.</li>
-                    <li>🔸 <b>Horário:</b> Entregas realizadas das 09:30 às 00:00 (Horário de Brasília).</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <!-- ABA 3: APOIAR VIA PIX -->
-            <section id="panel-pix" class="folder-panel hidden space-y-3.5">
-              <div class="border-b-2 border-dotted border-red-400 pb-2">
-                <h2 class="font-pixel text-[11px] sm:text-sm text-red-700 dark:text-amber-300 leading-snug">
-                  🎁 APOIE A L&amp;M SHOP VIA PIX
-                </h2>
-              </div>
-
-              <div class="bg-white/95 dark:bg-[#193026] border-2 border-dashed border-amber-500 rounded-lg p-4 text-center space-y-3">
-                <p class="text-xs sm:text-sm text-gray-800 dark:text-gray-200">
-                  Quer deixar um presente de Natal para a loja e ajudar nos sorteios de fim de ano da comunidade? Copie nossa chave PIX oficial abaixo! 🎅✨
-                </p>
-
-                <div class="bg-emerald-50 dark:bg-black/50 border-2 border-emerald-500 rounded-lg p-3 max-w-md mx-auto">
-                  <p class="text-[11px] font-bold text-emerald-800 dark:text-amber-300 uppercase">Chave PIX (E-mail / Aleatória):</p>
-                  <code id="pixKeyText" class="block font-mono text-xs sm:text-sm font-bold text-red-950 dark:text-amber-100 my-1.5 select-all break-all">
-                    lmshop.oficial@gmail.com
-                  </code>
-                  <button onclick="copyPixKey()" class="y2k-action-btn w-full sm:w-auto px-4 py-1.5 text-xs">
-                    📋 Copiar Chave PIX
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            <!-- ABA 4: LOJA PARCEIRA -->
-            <section id="panel-parceira" class="folder-panel hidden space-y-3.5">
-              <div class="border-b-2 border-dotted border-red-400 pb-2">
-                <h2 class="font-pixel text-[11px] sm:text-sm text-red-700 dark:text-amber-300 leading-snug">
-                  🤝 LOJA PARCEIRA OFICIAL
-                </h2>
-              </div>
-
-              <div class="bg-white/95 dark:bg-[#193026] border-2 border-dashed border-amber-500 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 text-center sm:text-left">
-                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-red-600 text-white flex items-center justify-center text-2xl border-2 border-white shadow shrink-0">
-                    🌟
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-base text-red-900 dark:text-amber-200">Parceria Verificada L&amp;M</h3>
-                    <p class="text-xs text-gray-800 dark:text-gray-200 mt-0.5">
-                      Confira nossos parceiros oficiais no canal <b>#parcerias</b> dentro do Discord da L&amp;M Shop!
-                    </p>
-                  </div>
-                </div>
-                <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="y2k-action-btn w-full sm:w-auto text-center px-4 py-2 text-xs whitespace-nowrap">
-                  Ver no Discord ►
-                </a>
-              </div>
-            </section>
-
+        <div class="relative w-40 h-40 mx-auto">
+          <div class="absolute -inset-1.5 bg-gradient-to-tr from-amber-300 via-rose-400 to-pink-400 rounded-[2.25rem] blur opacity-40"></div>
+          <div class="relative w-full h-full bg-white p-3.5 rounded-[2rem] shadow-md border border-amber-200">
+            <img src="QR CODE.webp" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=lmshop2006@gmail.com'" alt="QR Code PIX" class="w-full h-full object-contain rounded-2xl">
           </div>
         </div>
 
-        <!-- LIVRO DE VISITAS / SCRAPS ESTILO ORKUT NATALINO -->
-        <div class="win98-box overflow-hidden">
-          <div class="win-title-xmas px-3 py-1 flex items-center justify-between text-xs">
-            <span>💌 Livro de Visitas Natalino (Scraps da L&amp;M)</span>
-            <span class="text-[10px]">Deixe seus votos de Natal!</span>
+        <div class="max-w-sm mx-auto space-y-2.5">
+          <div class="bg-rose-50/90 dark:bg-slate-950/80 border border-dashed border-amber-400/80 px-5 py-3 rounded-full text-xs font-medium tracking-[0.06em] text-rose-800 dark:text-amber-200 break-all select-all" id="pixKey">
+            lmshop2006@gmail.com
           </div>
 
-          <div class="p-3.5 sm:p-4 space-y-3">
-            <form onsubmit="addScrap(event)" class="flex flex-col sm:flex-row gap-2">
-              <input
-                id="scrapName"
-                type="text"
-                maxlength="24"
-                required
-                placeholder="Seu nick (ex: ~*Noel_MM2*~)"
-                class="w-full sm:w-1/3 px-2.5 py-2 sm:py-1.5 text-xs bg-white dark:bg-[#0d1c15] border-2 border-red-500 rounded focus:outline-none focus:border-amber-400"
-              />
-              <input
-                id="scrapMsg"
-                type="text"
-                maxlength="120"
-                required
-                placeholder="Escreva um recado de Natal para a L&M Shop..."
-                class="w-full sm:flex-1 px-2.5 py-2 sm:py-1.5 text-xs bg-white dark:bg-[#0d1c15] border-2 border-red-500 rounded focus:outline-none focus:border-amber-400"
-              />
-              <button type="submit" class="y2k-action-btn w-full sm:w-auto px-4 py-2 sm:py-1.5 text-xs whitespace-nowrap">
-                Enviar Scrap 🎄
-              </button>
-            </form>
+          <button onclick="copyPixKey()" id="copyPixBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-700 hover:to-pink-700 text-white font-semibold text-[11px] uppercase tracking-[0.18em] shadow-lg shadow-rose-500/25 border border-amber-200/30 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+            <span>📋</span> <span id="copyBtnText">Copiar Chave PIX</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
-            <div id="scrapList" class="space-y-2 max-h-52 overflow-y-auto pr-1">
-              <!-- Scraps carregados via JS -->
-            </div>
+    <!-- Conteúdo 4: Loja Parceira -->
+    <section id="tab-parceira" class="tab-content hidden animate-fade-in">
+      <div class="p-6 sm:p-7 rounded-[2.25rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 text-center space-y-5 shadow-sm">
+        <div class="space-y-2">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rose-500/20 to-amber-400/25 text-rose-600 dark:text-amber-300 flex items-center justify-center text-3xl mx-auto border border-amber-300/50 shadow-inner">
+            🤝
           </div>
+          <div class="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-0.5 rounded-full">
+            ✓ Parceiro Verificado
+          </div>
+          <h3 class="font-display font-bold italic text-2xl sm:text-3xl tracking-wide text-slate-900 dark:text-white">Detour Store</h3>
+          <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-rose-200/80 max-w-sm mx-auto leading-relaxed">
+            Qualidade e confiança recomendadas e garantidas pela equipe <span class="font-display italic font-semibold text-sm text-rose-700 dark:text-amber-300">L&amp;M Shop!</span> 𖹭.ᐟ
+          </p>
         </div>
 
-      </main>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <a href="https://detourstore.github.io/DS-/#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 hover:from-rose-700 hover:to-pink-600 text-white font-semibold text-[11px] uppercase tracking-[0.14em] shadow-md shadow-rose-500/20 hover:-translate-y-0.5 transition-all">
+            <span>🌐</span> <span>Site Oficial</span>
+          </a>
+          <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] uppercase tracking-[0.14em] shadow-md shadow-indigo-500/20 hover:-translate-y-0.5 transition-all">
+            <span>💬</span> <span>Discord</span>
+          </a>
+          <a href="https://www.tiktok.com/@detour_store" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-slate-900 hover:bg-black dark:bg-white/10 dark:hover:bg-white/20 text-white font-semibold text-[11px] uppercase tracking-[0.14em] shadow-md hover:-translate-y-0.5 transition-all">
+            <span>🎵</span> <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="mb-6 px-4 text-center text-[11px] tracking-[0.08em] text-slate-800 dark:text-rose-200/90 font-normal z-10">
+    <div class="inline-flex items-center gap-1.5 bg-white/70 dark:bg-slate-950/75 backdrop-blur-md px-4 py-1.5 rounded-full border border-amber-300/50 dark:border-amber-200/15 shadow-sm">
+      <span>✦ Design assinado por <strong class="font-display italic font-bold text-sm tracking-wide text-slate-950 dark:text-amber-200">Ay sousz</strong> · L&amp;M Shop 🎄</span>
     </div>
+  </footer>
 
-    <!-- RODAPÉ COM ASSINATURA DO CRIADOR -->
-    <footer class="win98-box p-3 text-center text-xs text-red-950 dark:text-amber-100 space-y-1">
-      <p class="font-bold">
-        🎄 ~* L&amp;M Shop *~ • Edição de Natal • Criado por <span class="text-emerald-700 dark:text-amber-300">ay.sousz</span> ❄️
-      </p>
-    </footer>
-  </div>
-
-  <!-- ========================================================================
-       SCRIPTS INTERATIVOS (ABAS, MSN, WINAMP, ORKUT, ODÔMETRO, NEVE & ESTRELAS)
-       ======================================================================== -->
   <script>
-    // 1. Abas estilo pastas
-    function openFolderTab(tabId, btn) {
-      document.querySelectorAll('.folder-panel').forEach(p => p.classList.add('hidden'));
-      document.querySelectorAll('.folder-tab').forEach(b => b.classList.remove('active'));
-      document.getElementById('panel-' + tabId).classList.remove('hidden');
-      btn.classList.add('active');
-    }
-
-    // 2. Popup estilo MSN
-    let popupTimeout;
-    function showMsnPopup(msg) {
-      const popup = document.getElementById('msnPopup');
-      document.getElementById('msnPopupText').textContent = msg;
-      popup.classList.remove('hidden');
-      clearTimeout(popupTimeout);
-      popupTimeout = setTimeout(() => popup.classList.add('hidden'), 4000);
-    }
-    function closeMsnPopup() {
-      document.getElementById('msnPopup').classList.add('hidden');
-    }
-
-    // 3. Chamar Atenção / Tocar Sino (Nudge MSN)
-    function triggerNudge() {
-      const wrapper = document.getElementById('portalWrapper');
-      wrapper.classList.remove('nudge-running');
-      void wrapper.offsetWidth;
-      wrapper.classList.add('nudge-running');
-      showMsnPopup('Blim-Blom! Sino de Natal tocando! 🔔🎅');
-    }
-
-    // 4. Alternar Tema Dia / Noite de Natal
-    function toggleTheme() {
-      const html = document.documentElement;
-      const btn = document.getElementById('themeBtn');
-      html.classList.toggle('dark');
-      const isDark = html.classList.contains('dark');
-      btn.textContent = isDark ? '☀️ Dia Natal' : '🌙 Noite Natal';
-    }
-
-    // 5. Alternar Wallpaper
-    function toggleWallpaper() {
-      const body = document.getElementById('mainBody');
-      const overlay = document.getElementById('wallpaperOverlay');
-      const btn = document.getElementById('wallpaperBtn');
-      const isWall = body.classList.toggle('wallpaper-bg');
-      body.classList.toggle('y2k-pattern-bg', !isWall);
-      overlay.classList.toggle('hidden', !isWall);
-      btn.textContent = isWall ? '🖼️ Fundo: Wallpaper' : '🖼️ Fundo: Natal Y2K';
-    }
-
-    // 6. Neve caindo + Rastro natalino no cursor
-    let snowOn = true;
-    function toggleSnow() {
-      snowOn = !snowOn;
-      document.getElementById('snowBtn').textContent = snowOn ? '❄️ Neve: ON' : '❄️ Neve: OFF';
-    }
-
-    setInterval(() => {
-      if (!snowOn) return;
-      const flake = document.createElement('span');
-      const flakes = ['❄', '❅', '❆', '✦'];
-      flake.className = 'snowflake';
-      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-      flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.fontSize = (10 + Math.random() * 14) + 'px';
-      const duration = 5 + Math.random() * 5;
-      flake.style.animationDuration = duration + 's';
-      flake.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
-      document.body.appendChild(flake);
-      setTimeout(() => flake.remove(), duration * 1000);
-    }, 350);
-
-    document.addEventListener('mousemove', (e) => {
-      if (!snowOn || Math.random() > 0.35) return;
-      const spark = document.createElement('span');
-      const icons = ['❄', '★', '🎄', '✨', '🎁'];
-      const colors = ['#e60026', '#ffd700', '#00b33c', '#ffffff'];
-      spark.className = 'cursor-sparkle';
-      spark.textContent = icons[Math.floor(Math.random() * icons.length)];
-      spark.style.left = e.clientX + 'px';
-      spark.style.top = e.clientY + 'px';
-      spark.style.color = colors[Math.floor(Math.random() * colors.length)];
-      spark.style.fontSize = (10 + Math.random() * 8) + 'px';
-      spark.style.setProperty('--dx', (Math.random() * 30 - 15) + 'px');
-      document.body.appendChild(spark);
-      setTimeout(() => spark.remove(), 900);
-    });
-
-    // 7. Relógio de Brasília e Status MSN (09:30 às 00:00)
-    function updateBrasiliaStatus() {
-      const now = new Date();
-      const brt = new Date(now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
-      const h = brt.getHours();
-      const m = brt.getMinutes();
-      const hh = String(h).padStart(2, '0');
-      const mm = String(m).padStart(2, '0');
-      document.getElementById('brasiliaClock').textContent = `${hh}:${mm} BRT`;
-
-      const totalMinutes = h * 60 + m;
-      const isOnline = totalMinutes >= (9 * 60 + 30); // 09:30 até 23:59
-      const dot = document.getElementById('msnStatusDot');
-      const label = document.getElementById('msnStatusLabel');
-      const subnick = document.getElementById('msnSubnick');
-
-      if (isOnline) {
-        dot.className = 'w-3 h-3 rounded-full bg-emerald-500 border border-black inline-block animate-pulse';
-        label.textContent = 'MSN: ONLINE';
-        label.className = 'text-xs font-bold text-emerald-800 dark:text-emerald-300';
-        subnick.textContent = '🎁 Entregando presentes de MM2 & Robux! (09:30 às 00:00)';
+    // --- GERENCIAMENTO DE MODO ESCURO / CLARO ---
+    function initTheme() {
+      const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (isSystemDark) {
+        document.documentElement.classList.add('dark');
       } else {
-        dot.className = 'w-3 h-3 rounded-full bg-amber-500 border border-black inline-block';
-        label.textContent = 'MSN: AUSENTE';
-        label.className = 'text-xs font-bold text-amber-700 dark:text-amber-300';
-        subnick.textContent = '🎅 Voltamos às 09:30 (BRT)! Pode deixar seu ticket no Discord.';
+        document.documentElement.classList.remove('dark');
       }
-    }
-    updateBrasiliaStatus();
-    setInterval(updateBrasiliaStatus, 15000);
-
-    // 8. Qualificações Orkut
-    function voteOrkut(type) {
-      const el = document.getElementById('orkut-' + type);
-      el.textContent = parseInt(el.textContent, 10) + 1;
-      showMsnPopup('Obrigado pelo voto natalino no Orkut! ⭐🎄');
+      updateThemeButton();
     }
 
-    // 9. Winamp Audio Player (Volume 25%)
-    const audio = document.getElementById('bgMusic');
-    audio.volume = 0.25;
-    let eqInterval;
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      updateThemeButton();
+    }
 
-    function playAudioWinamp() {
-      audio.volume = 0.25;
-      audio.play().then(() => {
-        startEq();
-      }).catch(() => {
-        showMsnPopup('Clique em ▶ Play no Winamp para ouvir a música da loja!');
-      });
+    function updateThemeButton() {
+      const themeBtn = document.getElementById('themeBtn');
+      const isDark = document.documentElement.classList.contains('dark');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
     }
-    function pauseAudioWinamp() {
-      audio.pause();
-      stopEq();
-    }
-    function stopAudioWinamp() {
-      audio.pause();
-      audio.currentTime = 0;
-      stopEq();
-      document.getElementById('winampTimer').textContent = '00:00';
-      document.getElementById('winampProgressBar').style.width = '0%';
-    }
-    function startEq() {
-      clearInterval(eqInterval);
-      const bars = document.querySelectorAll('#winampEq span');
-      eqInterval = setInterval(() => {
-        bars.forEach(b => {
-          b.style.height = (4 + Math.floor(Math.random() * 16)) + 'px';
-        });
-      }, 180);
-    }
-    function stopEq() {
-      clearInterval(eqInterval);
-    }
-    audio.addEventListener('timeupdate', () => {
-      const cur = Math.floor(audio.currentTime || 0);
-      const m = String(Math.floor(cur / 60)).padStart(2, '0');
-      const s = String(cur % 60).padStart(2, '0');
-      document.getElementById('winampTimer').textContent = `${m}:${s}`;
-      if (audio.duration) {
-        document.getElementById('winampProgressBar').style.width = ((audio.currentTime / audio.duration) * 100) + '%';
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (e.matches) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
       }
+      updateThemeButton();
     });
 
-    // 10. Odômetro de Visitas (mínimo de 60)
-    (function initOdometer() {
-      let savedCount = parseInt(localStorage.getItem('lm_visits') || '59', 10);
-      if (isNaN(savedCount) || savedCount < 59) {
-        savedCount = 59;
+    initTheme();
+
+    // --- NEVE SUTIL EDITORIAL ---
+    let snowActive = true;
+    const snowContainer = document.getElementById('snowContainer');
+
+    function createSnowflakes() {
+      snowContainer.innerHTML = '';
+      const symbols = ['❄', '✦', '•'];
+      const count = 26;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = symbols[i % symbols.length];
+
+        const size = (Math.random() * 8 + 7).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 10 + 11).toFixed(2);
+        const delay = (Math.random() * -18).toFixed(2);
+        const drift = ((Math.random() - 0.5) * 60).toFixed(0) + 'px';
+        const opacity = (Math.random() * 0.35 + 0.3).toFixed(2);
+
+        flake.style.fontSize = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        flake.style.setProperty('--snow-drift', drift);
+        flake.style.setProperty('--snow-opacity', opacity);
+
+        snowContainer.appendChild(flake);
       }
-      const count = savedCount + 1;
-      localStorage.setItem('lm_visits', count);
-      const digits = String(count).padStart(6, '0').split('');
-      const box = document.getElementById('odometerBox');
-      box.innerHTML = digits.map(d =>
-        `<span class="bg-gray-950 text-[#ffd700] font-vt text-xl px-1.5 py-0.5 border border-red-800 leading-none">${d}</span>`
-      ).join('');
-    })();
+    }
 
-    // 11. Copiar PIX
+    function toggleSnow() {
+      snowActive = !snowActive;
+      const snowBtn = document.getElementById('snowBtn');
+      if (snowActive) {
+        snowContainer.style.display = 'block';
+        snowBtn.style.opacity = '1';
+        showToast('Neve ativada ❄️');
+      } else {
+        snowContainer.style.display = 'none';
+        snowBtn.style.opacity = '0.5';
+        showToast('Neve pausada');
+      }
+    }
+
+    createSnowflakes();
+
+    // --- LÓGICA DE ÁUDIO REFORÇADA PARA PC E MOBILE ---
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let hasInteracted = false;
+
+    audio.volume = 0.25;
+
+    function tryPlayAudio() {
+      if (audio.paused) {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            musicBtn.textContent = '🔊';
+            hasInteracted = true;
+          }).catch(() => {
+            musicBtn.textContent = '🔇';
+          });
+        }
+      }
+    }
+
+    window.addEventListener('load', () => {
+      tryPlayAudio();
+    });
+
+    function handleGlobalUserInteraction() {
+      if (!hasInteracted) {
+        tryPlayAudio();
+      }
+    }
+
+    ['click', 'touchstart', 'mousemove', 'keydown', 'scroll'].forEach(evt => {
+      window.addEventListener(evt, handleGlobalUserInteraction, { capture: true, passive: true });
+    });
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      hasInteracted = true;
+      if (audio.paused) {
+        tryPlayAudio();
+      } else {
+        audio.pause();
+        musicBtn.textContent = '🔇';
+      }
+    }
+
+    // --- TROCA DE ABAS ---
+    function switchTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-gradient-to-r', 'from-rose-600', 'via-pink-600', 'to-rose-500', 'text-white', 'shadow-md', 'shadow-rose-500/25');
+        btn.classList.add('text-slate-700', 'dark:text-rose-100/80', 'hover:bg-white/60', 'dark:hover:bg-white/10');
+      });
+      
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+        content.classList.remove('block');
+      });
+
+      const activeBtn = btnElement || event.currentTarget;
+      activeBtn.classList.add('active', 'bg-gradient-to-r', 'from-rose-600', 'via-pink-600', 'to-rose-500', 'text-white', 'shadow-md', 'shadow-rose-500/25');
+      activeBtn.classList.remove('text-slate-700', 'dark:text-rose-100/80', 'hover:bg-white/60', 'dark:hover:bg-white/10');
+
+      const target = document.getElementById('tab-' + tabId);
+      target.classList.remove('hidden');
+      target.classList.add('block');
+    }
+
+    // --- COPIAR PIX (COM FALLBACK PARA IFRAME) ---
     function copyPixKey() {
-      const key = document.getElementById('pixKeyText').textContent.trim();
-      navigator.clipboard.writeText(key).then(() => {
-        showMsnPopup('Chave PIX copiada! Feliz Natal! 🎁');
-      });
+      const pixText = "lmshop2006@gmail.com";
+      const copyBtnText = document.getElementById('copyBtnText');
+
+      const onSuccess = () => {
+        showToast("Chave PIX copiada com sucesso! Boas festas 🎄");
+        if (copyBtnText) {
+          copyBtnText.textContent = "Chave Copiada ✓";
+          setTimeout(() => { copyBtnText.textContent = "Copiar Chave PIX"; }, 2500);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pixText).then(onSuccess).catch(() => fallbackCopy(pixText, onSuccess));
+      } else {
+        fallbackCopy(pixText, onSuccess);
+      }
     }
 
-    // 12. Livro de Visitas (Scraps)
-    const defaultScraps = [
-      { name: '~*StarGirl_MM2*~', msg: 'Comprei meu presente de Natal e chegou em menos de 5 minutos!! Recomendo demais 🎄✨', date: 'Hoje' },
-      { name: 'xX_DarkBlox_Xx', msg: 'Melhor loja de Robux e Godlys, atendimento nota 1000 no Discord! Boas festas!', date: 'Ontem' }
-    ];
-
-    function renderScraps() {
-      const saved = JSON.parse(localStorage.getItem('lm_scraps') || 'null') || defaultScraps;
-      const list = document.getElementById('scrapList');
-      list.innerHTML = saved.map(s => `
-        <div class="bg-white/95 dark:bg-[#193026] border border-red-300 dark:border-amber-700 rounded p-2.5 text-xs">
-          <div class="flex justify-between items-center font-bold text-red-700 dark:text-amber-300">
-            <span>🎄 ${s.name}</span>
-            <span class="text-[10px] text-gray-500 dark:text-gray-400">${s.date}</span>
-          </div>
-          <p class="mt-1 text-gray-800 dark:text-gray-200">${s.msg}</p>
-        </div>
-      `).join('');
+    function fallbackCopy(text, callback) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (err) {
+        showToast("Copie manualmente: " + text);
+      }
+      document.body.removeChild(textArea);
     }
 
-    function addScrap(e) {
-      e.preventDefault();
-      const nameInput = document.getElementById('scrapName');
-      const msgInput = document.getElementById('scrapMsg');
-      const saved = JSON.parse(localStorage.getItem('lm_scraps') || 'null') || [...defaultScraps];
-      saved.unshift({
-        name: nameInput.value.trim(),
-        msg: msgInput.value.trim(),
-        date: 'Agora mesmo'
-      });
-      localStorage.setItem('lm_scraps', JSON.stringify(saved.slice(0, 20)));
-      nameInput.value = '';
-      msgInput.value = '';
-      renderScraps();
-      showMsnPopup('Seu recado de Natal foi publicado! 🎅✨');
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
     }
-    renderScraps();
+
+    // --- STATUS ONLINE / OFFLINE E RELÓGIO (Horário de Brasília) ---
+    function updateShopStatus() {
+      const now = new Date();
+      const options = { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false };
+      const timeString = new Intl.DateTimeFormat('pt-BR', options).format(now);
+      const [hours, minutes] = timeString.split(':').map(Number);
+      const totalMinutes = hours * 60 + minutes;
+
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) clockEl.textContent = `${timeString} BRT`;
+
+      const openMinutes = 9 * 60 + 30; // 09:30 AM
+      const closeMinutes = 24 * 60;    // 00:00 AM
+
+      const badge = document.getElementById('statusBadge');
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+
+      if (totalMinutes >= openMinutes && totalMinutes < closeMinutes) {
+        badge.className = "flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse";
+        text.textContent = "ONLINE";
+      } else {
+        badge.className = "flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400";
+        text.textContent = "OFFLINE";
+      }
+    }
+
+    updateShopStatus();
+    setInterval(updateShopStatus, 15000);
   </script>
 </body>
 </html>
