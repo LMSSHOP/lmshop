@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&amp;M Shop — Feliz Ano Novo • MM2 &amp; Robux</title>
+  
+  <link rel="icon" type="image/png" href="logo.png">
+  <!-- Fontes Luxuosas Editoriais: Cormorant Garamond + Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Montserrat"', 'sans-serif'],
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Borda com brilho Ouro Champagne, Pérola e Rosé */
+    .newyear-border-glow {
+      position: relative;
+    }
+    .newyear-border-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 3rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.85), rgba(244, 114, 182, 0.7), rgba(192, 132, 252, 0.65), rgba(253, 230, 138, 0.85));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Partículas de Champagne e Fogos */
+    .celebration-particle {
+      position: fixed;
+      top: -28px;
+      color: #fef08a;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+      animation: celebrationfall linear infinite;
+    }
+
+    @keyframes celebrationfall {
+      0% {
+        transform: translateY(-28px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--item-opacity, 0.75);
+      }
+      88% {
+        opacity: var(--item-opacity, 0.75);
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--item-drift, 25px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 dark:text-amber-50 font-sans flex flex-col justify-between items-center relative overflow-x-hidden transition-colors duration-500 select-none bg-cover bg-center bg-fixed" style="background-image: url('L&M.jpg');">
+
+  <!-- Camadas atmosféricas de Champagne & Noite de Réveillon -->
+  <div class="fixed inset-0 bg-gradient-to-br from-amber-100/65 via-rose-50/45 to-purple-100/60 dark:from-[#090714]/92 dark:via-[#150a1e]/88 dark:to-[#0c0816]/94 pointer-events-none transition-all duration-500 z-0"></div>
+  <!-- Luzes ambientais douradas e rosadas -->
+  <div class="fixed -top-24 -left-24 w-96 h-96 bg-amber-300/25 dark:bg-amber-500/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-24 w-80 h-80 bg-pink-400/20 dark:bg-fuchsia-600/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed -bottom-24 left-1/4 w-80 h-80 bg-rose-300/20 dark:bg-amber-600/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+  <!-- Container da Chuva de Ano Novo -->
+  <div id="celebrationContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-[5]"></div>
+
+  <!-- Elemento de Áudio -->
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="L&M SHOP.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900/95 dark:bg-amber-600/95 text-white px-6 py-3 rounded-full shadow-2xl border border-amber-300/40 backdrop-blur-xl text-xs font-medium tracking-wide flex items-center gap-2.5">
+    <span class="w-5 h-5 rounded-full bg-amber-400/25 flex items-center justify-center text-xs">🥂</span>
+    <span id="toast-msg">Mensagem</span>
+  </div>
+
+  <!-- Main Hub Container -->
+  <main class="w-[94%] max-w-2xl my-6 sm:my-10 bg-white/70 dark:bg-[#0d0917]/82 backdrop-blur-2xl rounded-[3rem] p-6 sm:p-9 shadow-[0_20px_60px_-15px_rgba(217,119,6,0.22)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9)] relative z-10 transition-all duration-500 newyear-border-glow">
+    
+    <!-- Barra Superior Utilitária (Selo Ano Novo + Controles) -->
+    <div class="flex items-center justify-between gap-2 mb-6">
+      <!-- Selo MM2 & Robux com toque dourado -->
+      <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white text-[10px] font-bold uppercase tracking-[0.16em] px-4 py-1.5 rounded-full shadow-md shadow-amber-500/25 border border-amber-200/50">
+        <span class="text-amber-100">✦</span>
+        <span>MM2 &amp; ROBUX</span>
+        <span class="text-amber-100">🥂</span>
+      </div>
+
+      <!-- Botões de Animação, Áudio e Tema -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleCelebration()" id="celebrationBtn" class="w-10 h-10 rounded-full bg-white/85 dark:bg-white/10 border border-amber-300/60 dark:border-amber-200/20 flex items-center justify-center text-base shadow-sm hover:scale-105 hover:border-amber-400 active:scale-95 transition-all text-amber-600 dark:text-amber-300" title="Ativar/Pausar Chuva de Ano Novo" aria-label="Alternar Chuva de Ano Novo">
+          🥂
+        </button>
+        <button onclick="toggleMusic(event)" id="musicBtn" class="w-10 h-10 rounded-full bg-white/85 dark:bg-white/10 border border-amber-200/80 dark:border-white/10 flex items-center justify-center text-base shadow-sm hover:scale-105 hover:border-amber-400 active:scale-95 transition-all text-rose-600 dark:text-amber-300" title="Alternar Som" aria-label="Alternar Som">
+          🔊
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" class="w-10 h-10 rounded-full bg-white/85 dark:bg-white/10 border border-amber-200/80 dark:border-white/10 flex items-center justify-center text-base shadow-sm hover:scale-105 hover:border-amber-400 active:scale-95 transition-all text-rose-600 dark:text-amber-300" title="Alternar Tema" aria-label="Alternar Tema">
+          🌙
+        </button>
+      </div>
+    </div>
+
+    <!-- Header / Perfil Editorial Ano Novo -->
+    <header class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-7 pb-6 border-b border-amber-900/10 dark:border-amber-200/10">
+      <!-- Container do Avatar com Texto Circular Girando -->
+      <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center flex-shrink-0 animate-float">
+        
+        <!-- Texto Circular "FELIZ ANO NOVO" girando em volta da foto -->
+        <svg viewBox="0 0 140 140" class="absolute inset-0 w-full h-full animate-spin-slow pointer-events-none z-10 overflow-visible" aria-hidden="true">
+          <defs>
+            <path id="anoNovoCirclePath" d="M 70, 70 m -59, 0 a 59,59 0 1,1 118,0 a 59,59 0 1,1 -118,0" />
+          </defs>
+          <text class="fill-amber-700 dark:fill-amber-200 font-sans font-bold uppercase text-[9px] tracking-[0.22em]">
+            <textPath href="#anoNovoCirclePath" startOffset="0%">
+              ✦ FELIZ ANO NOVO ✦ L&amp;M SHOP ✦ NOVO CICLO 
+            </textPath>
+          </text>
+        </svg>
+
+        <!-- Halo dourado e rosé -->
+        <div class="relative w-[84px] h-[84px] sm:w-[96px] sm:h-[96px]">
+          <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-amber-300 via-pink-500 to-rose-400 opacity-80 blur-sm"></div>
+          <img src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'" alt="L&M Shop Logo" class="relative w-full h-full rounded-full object-cover border-[3px] border-amber-100 dark:border-amber-200/40 shadow-xl">
+        </div>
+        
+        <!-- Status Dinâmico + Relógio sobreposto -->
+        <div id="statusWrapper" class="absolute -bottom-1 -right-2 sm:-right-3 z-20 flex items-center gap-1.5 bg-white/95 dark:bg-slate-950/95 border-2 border-amber-300/70 dark:border-amber-400/30 px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-md whitespace-nowrap">
+          <div id="statusBadge" class="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
+            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="statusText">ONLINE</span>
+          </div>
+          <span class="text-slate-300 dark:text-white/25 text-[10px]">•</span>
+          <span id="liveClock" class="text-[9px] font-semibold tracking-[0.06em] text-slate-700 dark:text-amber-200/90 tabular-nums">09:30 BRT</span>
+        </div>
+      </div>
+
+      <div class="text-center sm:text-left flex-1 sm:pt-1">
+        <div class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-amber-700 dark:text-amber-300/90 mb-1">
+          <span>୨୧</span> <span>Edição de Ano Novo • MM2 &amp; Robux</span> <span>୨୧</span>
+        </div>
+        <h1 class="font-display font-bold italic text-4xl sm:text-5xl tracking-normal leading-none bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-100 dark:via-rose-200 dark:to-amber-300 bg-clip-text text-transparent pb-1">
+          L&amp;M Shop
+        </h1>
+        <p class="text-xs sm:text-[13px] text-slate-700 dark:text-amber-100/85 font-normal tracking-[0.015em] mt-2 leading-relaxed">
+          Comece o novo ano com o pé direito e faça seu inventário <span class="font-display italic font-semibold text-base text-rose-700 dark:text-amber-300">brilhar</span>! <strong class="font-semibold text-rose-700 dark:text-amber-200">Robux</strong> com entrega rápida e segura, além de Godlys, Sets, Armas e Pets exclusivos no MM2 pelos melhores preços. 🥂🎇
+        </p>
+        
+        <!-- Selos de Destaque -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-4">
+          <span class="text-[10px] font-medium tracking-[0.08em] uppercase bg-white/85 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-400/25 px-3.5 py-1 rounded-full shadow-sm">
+            🥂 Robux &amp; MM2
+          </span>
+          <span class="text-[10px] font-medium tracking-[0.08em] uppercase bg-white/85 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-300/60 dark:border-amber-400/25 px-3.5 py-1 rounded-full shadow-sm">
+            ⚡ Entrega Rápida
+          </span>
+          <span class="text-[10px] font-medium tracking-[0.08em] uppercase bg-white/85 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-300/60 dark:border-amber-400/25 px-3.5 py-1 rounded-full shadow-sm">
+            🛡️ 100% Seguro
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu de Navegação Segmentado -->
+    <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-6 p-2 rounded-[2rem] bg-amber-950/5 dark:bg-white/5 border border-amber-300/40 dark:border-white/10">
+      <button onclick="switchTab('links', this)" class="tab-btn active flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white shadow-md shadow-amber-500/25">
+        <span>🥂</span> <span>Links</span>
+      </button>
+      <button onclick="switchTab('regras', this)" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all text-slate-700 dark:text-amber-100/80 hover:bg-white/60 dark:hover:bg-white/10">
+        <span>📜</span> <span>Regras</span>
+      </button>
+      <button onclick="switchTab('apoio', this)" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all text-slate-700 dark:text-amber-100/80 hover:bg-white/60 dark:hover:bg-white/10">
+        <span>🎇</span> <span>Apoiar PIX</span>
+      </button>
+      <button onclick="switchTab('parceira', this)" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] transition-all text-slate-700 dark:text-amber-100/80 hover:bg-white/60 dark:hover:bg-white/10">
+        <span>🤝</span> <span>Parceira</span>
+      </button>
+    </nav>
+
+    <!-- Conteúdo 1: Links Oficiais -->
+    <section id="tab-links" class="tab-content block space-y-3.5 animate-fade-in">
+      <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:px-5 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 hover:border-amber-400 dark:hover:border-amber-300/50 hover:bg-white dark:hover:bg-white/[0.08] transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-2xl shadow-md shadow-indigo-500/25 group-hover:scale-105 group-hover:rotate-3 transition-transform flex-shrink-0">
+            💬
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display font-bold italic text-xl sm:text-[22px] tracking-wide text-slate-900 dark:text-white leading-tight">Servidor no Discord</h3>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] bg-amber-400/20 text-amber-800 dark:text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">OFICIAL ✦</span>
+            </div>
+            <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-amber-200/75 mt-0.5">Comunidade oficial, suporte e compras de Robux &amp; MM2 via tickets</p>
+          </div>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-amber-50 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-amber-200 group-hover:bg-amber-500 group-hover:text-white transition-colors text-sm font-medium flex-shrink-0">
+          ↗
+        </span>
+      </a>
+
+      <a href="https://www.tiktok.com/@lm.shopp__" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:px-5 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 hover:border-amber-400 dark:hover:border-amber-300/50 hover:bg-white dark:hover:bg-white/[0.08] transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-rose-500 text-white flex items-center justify-center text-2xl shadow-md shadow-rose-500/25 group-hover:scale-105 group-hover:-rotate-3 transition-transform flex-shrink-0">
+            🎵
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display font-bold italic text-xl sm:text-[22px] tracking-wide text-slate-900 dark:text-white leading-tight">TikTok da Loja</h3>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-400/30 px-2.5 py-0.5 rounded-full">OFICIAL 🥂</span>
+            </div>
+            <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-amber-200/75 mt-0.5">Acompanhe novidades, entregas e conteúdos de Robux &amp; MM2</p>
+          </div>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-amber-50 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-amber-200 group-hover:bg-amber-500 group-hover:text-white transition-colors text-sm font-medium flex-shrink-0">
+          ↗
+        </span>
+      </a>
+    </section>
+
+    <!-- Conteúdo 2: Regras -->
+    <section id="tab-regras" class="tab-content hidden space-y-4 animate-fade-in">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Card Regras do Server -->
+        <div class="p-6 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/45 dark:border-white/10 space-y-3 shadow-sm">
+          <h3 class="font-display font-bold italic text-lg tracking-wider text-amber-700 dark:text-amber-300 flex items-center justify-between border-b border-amber-500/15 pb-2">
+            <span>╭୨୧ Regras do Server</span>
+            <span>୨୧╮</span>
+          </h3>
+          <ul class="text-xs font-normal tracking-[0.015em] space-y-2.5 text-slate-700 dark:text-amber-100/85 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Spam/Flood:</strong> Evite mensagens repetitivas para não poluir os chats.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Pings:</strong> Mencione a equipe apenas em casos de real necessidade.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Respeito Absoluto:</strong> Proibido qualquer tipo de preconceito, ofensa ou conteúdo +18.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-500 font-bold mt-0.5">✦</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Vendas &amp; Links:</strong> Vendas paralelas e divulgação de links externos não são permitidas.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card Regras Shop -->
+        <div class="p-6 rounded-[2rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/45 dark:border-white/10 space-y-3 shadow-sm">
+          <h3 class="font-display font-bold italic text-lg tracking-wider text-amber-700 dark:text-amber-300 flex items-center justify-between border-b border-amber-500/15 pb-2">
+            <span>╭୨୧ Regras Shop</span>
+            <span>୨୧╮</span>
+          </h3>
+          <ul class="text-xs font-normal tracking-[0.015em] space-y-2.5 text-slate-700 dark:text-amber-100/85 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">🥂</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Tickets:</strong> Abra um ticket somente se realmente tiver certeza de que vai comprar.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">🥂</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Pagamentos:</strong> Confirme os dados e envie o comprovante. Tentativas de fraude geram banimento imediato.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">🥂</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Reembolsos:</strong> Não realizamos reembolsos após o pedido ter sido entregue no jogo.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold mt-0.5">🥂</span>
+              <span><strong class="font-semibold text-slate-900 dark:text-white">Avaliações:</strong> Após receber os itens ou Robux, deixe sua avaliação para manter seu acesso liberado para futuras compras!</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo 3: Apoiar PIX -->
+    <section id="tab-apoio" class="tab-content hidden animate-fade-in">
+      <div class="p-6 sm:p-7 rounded-[2.25rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 text-center space-y-4 shadow-sm">
+        <div>
+          <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-800 dark:text-amber-300 bg-amber-400/15 px-4 py-1 rounded-full mb-2">Brinde de Ano Novo ✦</span>
+          <h3 class="font-display font-bold italic text-2xl sm:text-3xl tracking-wide text-slate-900 dark:text-white">Apoie a L&amp;M Shop ❤︎</h3>
+          <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-amber-200/80 max-w-sm mx-auto mt-1 leading-relaxed">
+            Gosta da nossa loja? Você pode nos apoiar enviando qualquer valor via PIX. <span class="font-display italic text-sm text-amber-700 dark:text-amber-300">Feliz Ano Novo e agradecemos imensamente!</span> 🥂
+          </p>
+        </div>
+
+        <div class="relative w-40 h-40 mx-auto">
+          <div class="absolute -inset-1.5 bg-gradient-to-tr from-amber-300 via-rose-400 to-pink-400 rounded-[2.25rem] blur opacity-40"></div>
+          <div class="relative w-full h-full bg-white p-3.5 rounded-[2rem] shadow-md border border-amber-200">
+            <img src="QR CODE.webp" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=lmshop2006@gmail.com'" alt="QR Code PIX" class="w-full h-full object-contain rounded-2xl">
+          </div>
+        </div>
+
+        <div class="max-w-sm mx-auto space-y-2.5">
+          <div class="bg-amber-50/90 dark:bg-slate-950/80 border border-dashed border-amber-400/80 px-5 py-3 rounded-full text-xs font-medium tracking-[0.06em] text-amber-800 dark:text-amber-200 break-all select-all" id="pixKey">
+            lmshop2006@gmail.com
+          </div>
+
+          <button onclick="copyPixKey()" id="copyPixBtn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 hover:from-amber-600 hover:to-rose-600 text-white font-semibold text-[11px] uppercase tracking-[0.18em] shadow-lg shadow-amber-500/25 border border-amber-200/30 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+            <span>📋</span> <span id="copyBtnText">Copiar Chave PIX</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo 4: Loja Parceira -->
+    <section id="tab-parceira" class="tab-content hidden animate-fade-in">
+      <div class="p-6 sm:p-7 rounded-[2.25rem] bg-white/80 dark:bg-white/[0.04] border border-amber-300/50 dark:border-white/10 text-center space-y-5 shadow-sm">
+        <div class="space-y-2">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-400/20 to-rose-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center text-3xl mx-auto border border-amber-300/50 shadow-inner">
+            🤝
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-0.5 rounded-full">
+            ✓ Parceiro Verificado
+          </div>
+          <h3 class="font-display font-bold italic text-2xl sm:text-3xl tracking-wide text-slate-900 dark:text-white">Detour Store</h3>
+          <p class="text-xs font-normal tracking-[0.015em] text-slate-600 dark:text-amber-200/80 max-w-sm mx-auto leading-relaxed">
+            Qualidade e confiança recomendadas e garantidas pela equipe <span class="font-display italic font-semibold text-sm text-amber-700 dark:text-amber-300">L&amp;M Shop!</span> 𖹭.ᐟ
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <a href="https://detourstore.github.io/DS-/#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-semibold text-[11px] uppercase tracking-[0.14em] shadow-md shadow-amber-500/20 hover:-translate-y-0.5 transition-all">
+            <span>🌐</span> <span>Site Oficial</span>
+          </a>
+          <a href="https://discord.gg/aGSDnmpuw" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] uppercase tracking-[0.14em] shadow-md shadow-indigo-500/20 hover:-translate-y-0.5 transition-all">
+            <span>💬</span> <span>Discord</span>
+          </a>
+          <a href="https://www.tiktok.com/@detour_store" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-slate-900 hover:bg-black dark:bg-white/10 dark:hover:bg-white/20 text-white font-semibold text-[11px] uppercase tracking-[0.14em] shadow-md hover:-translate-y-0.5 transition-all">
+            <span>🎵</span> <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="mb-6 px-4 text-center text-[11px] tracking-[0.08em] text-slate-800 dark:text-amber-200/90 font-normal z-10">
+    <div class="inline-flex items-center gap-1.5 bg-white/70 dark:bg-slate-950/75 backdrop-blur-md px-4 py-1.5 rounded-full border border-amber-300/50 dark:border-amber-200/15 shadow-sm">
+      <span>✦ Design assinado por <strong class="font-display italic font-bold text-sm tracking-wide text-slate-950 dark:text-amber-200">Ay sousz</strong> · L&amp;M Shop 🥂</span>
+    </div>
+  </footer>
+
+  <script>
+    // --- GERENCIAMENTO DE MODO ESCURO / CLARO ---
+    function initTheme() {
+      const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (isSystemDark) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const themeBtn = document.getElementById('themeBtn');
+      const isDark = document.documentElement.classList.contains('dark');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (e.matches) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      updateThemeButton();
+    });
+
+    initTheme();
+
+    // --- CHUVA DE CHAMPAGNE E FOGOS DE ANO NOVO ---
+    let celebrationActive = true;
+    const celebrationContainer = document.getElementById('celebrationContainer');
+
+    function createCelebrationParticles() {
+      celebrationContainer.innerHTML = '';
+      const symbols = ['🥂', '🎇'];
+      const count = 26;
+
+      for (let i = 0; i < count; i++) {
+        const item = document.createElement('span');
+        const symbol = symbols[i % symbols.length];
+        item.className = 'celebration-particle';
+        item.textContent = symbol;
+
+        const isToastIcon = symbol === '🥂';
+        const size = isToastIcon
+          ? (Math.random() * 6 + 13).toFixed(1)
+          : (Math.random() * 6 + 12).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 10 + 11).toFixed(2);
+        const delay = (Math.random() * -18).toFixed(2);
+        const drift = ((Math.random() - 0.5) * 60).toFixed(0) + 'px';
+        const opacity = (Math.random() * 0.3 + 0.5).toFixed(2);
+
+        item.style.fontSize = `${size}px`;
+        item.style.left = `${left}%`;
+        item.style.animationDuration = `${duration}s`;
+        item.style.animationDelay = `${delay}s`;
+        item.style.setProperty('--item-drift', drift);
+        item.style.setProperty('--item-opacity', opacity);
+
+        celebrationContainer.appendChild(item);
+      }
+    }
+
+    function toggleCelebration() {
+      celebrationActive = !celebrationActive;
+      const celebrationBtn = document.getElementById('celebrationBtn');
+      if (celebrationActive) {
+        celebrationContainer.style.display = 'block';
+        celebrationBtn.style.opacity = '1';
+        showToast('Animação de Ano Novo ativada 🥂🎇');
+      } else {
+        celebrationContainer.style.display = 'none';
+        celebrationBtn.style.opacity = '0.5';
+        showToast('Animação de Ano Novo pausada');
+      }
+    }
+
+    createCelebrationParticles();
+
+    // --- LÓGICA DE ÁUDIO REFORÇADA PARA PC E MOBILE ---
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let hasInteracted = false;
+
+    audio.volume = 0.25;
+
+    function tryPlayAudio() {
+      if (audio.paused) {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            musicBtn.textContent = '🔊';
+            hasInteracted = true;
+          }).catch(() => {
+            musicBtn.textContent = '🔇';
+          });
+        }
+      }
+    }
+
+    window.addEventListener('load', () => {
+      tryPlayAudio();
+    });
+
+    function handleGlobalUserInteraction() {
+      if (!hasInteracted) {
+        tryPlayAudio();
+      }
+    }
+
+    ['click', 'touchstart', 'mousemove', 'keydown', 'scroll'].forEach(evt => {
+      window.addEventListener(evt, handleGlobalUserInteraction, { capture: true, passive: true });
+    });
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      hasInteracted = true;
+      if (audio.paused) {
+        tryPlayAudio();
+      } else {
+        audio.pause();
+        musicBtn.textContent = '🔇';
+      }
+    }
+
+    // --- TROCA DE ABAS ---
+    function switchTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-gradient-to-r', 'from-amber-500', 'via-rose-500', 'to-pink-500', 'text-white', 'shadow-md', 'shadow-amber-500/25');
+        btn.classList.add('text-slate-700', 'dark:text-amber-100/80', 'hover:bg-white/60', 'dark:hover:bg-white/10');
+      });
+      
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+        content.classList.remove('block');
+      });
+
+      const activeBtn = btnElement || event.currentTarget;
+      activeBtn.classList.add('active', 'bg-gradient-to-r', 'from-amber-500', 'via-rose-500', 'to-pink-500', 'text-white', 'shadow-md', 'shadow-amber-500/25');
+      activeBtn.classList.remove('text-slate-700', 'dark:text-amber-100/80', 'hover:bg-white/60', 'dark:hover:bg-white/10');
+
+      const target = document.getElementById('tab-' + tabId);
+      target.classList.remove('hidden');
+      target.classList.add('block');
+    }
+
+    // --- COPIAR PIX (COM FALLBACK PARA IFRAME) ---
+    function copyPixKey() {
+      const pixText = "lmshop2006@gmail.com";
+      const copyBtnText = document.getElementById('copyBtnText');
+
+      const onSuccess = () => {
+        showToast("Chave PIX copiada com sucesso! Feliz Ano Novo 🥂");
+        if (copyBtnText) {
+          copyBtnText.textContent = "Chave Copiada ✓";
+          setTimeout(() => { copyBtnText.textContent = "Copiar Chave PIX"; }, 2500);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pixText).then(onSuccess).catch(() => fallbackCopy(pixText, onSuccess));
+      } else {
+        fallbackCopy(pixText, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (err) {
+        showToast("Copie manualmente: " + text);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // --- STATUS ONLINE / OFFLINE E RELÓGIO (Horário de Brasília) ---
+    function updateShopStatus() {
+      const now = new Date();
+      const options = { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false };
+      const timeString = new Intl.DateTimeFormat('pt-BR', options).format(now);
+      const [hours, minutes] = timeString.split(':').map(Number);
+      const totalMinutes = hours * 60 + minutes;
+
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) clockEl.textContent = `${timeString} BRT`;
+
+      const openMinutes = 9 * 60 + 30; // 09:30 AM
+      const closeMinutes = 24 * 60;    // 00:00 AM
+
+      const badge = document.getElementById('statusBadge');
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+
+      if (totalMinutes >= openMinutes && totalMinutes < closeMinutes) {
+        badge.className = "flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse";
+        text.textContent = "ONLINE";
+      } else {
+        badge.className = "flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400";
+        text.textContent = "OFFLINE";
+      }
+    }
+
+    updateShopStatus();
+    setInterval(updateShopStatus, 15000);
+  </script>
+</body>
+</html>
